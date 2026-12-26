@@ -1,14 +1,33 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { HERO_CONTENT } from '../../../../data/hero.data';
-import { CountUp } from '../../../../shared/ui/count-up/count-up';
+import { SITE } from '../../../../core/config/site.config';
+import { HERO } from '../../../../data/hero.data';
+import { Icon } from '../../../../shared/ui/icon/icon';
+import { Phone } from '../../../../shared/ui/phone/phone';
+import { PhoneHeader } from '../../../../shared/ui/phone/phone-header';
+import { onScrollFrame, prefersReducedMotion } from '../../../../shared/utils/motion';
+
+/** Scroll distance after which the laptop faces the visitor. */
+const TURN_DISTANCE_PX = 420;
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, CountUp],
+  imports: [RouterLink, Icon, Phone, PhoneHeader],
   templateUrl: './hero.html',
+  styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Hero {
-  protected readonly content = HERO_CONTENT;
+  protected readonly content = HERO;
+  protected readonly whatsappUrl = SITE.whatsappUrl;
+  /** 0 while the laptop is tilted, 1 when it is straight. */
+  protected readonly turn = signal(0);
+
+  constructor() {
+    onScrollFrame(() => {
+      if (!prefersReducedMotion()) {
+        this.turn.set(Math.min(1, window.scrollY / TURN_DISTANCE_PX));
+      }
+    });
+  }
 }

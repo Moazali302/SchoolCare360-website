@@ -1,0 +1,72 @@
+<section
+  class="band band-dark year"
+  id="year"
+  [appAutoplay]="4000"
+  [autoplayStopped]="takenOver()"
+  (autoplayTick)="showNext()"
+>
+  <app-section-heading
+    title="Your school year, already mapped out"
+    lead="Pick a month to see who does what. This example starts in April; schools on an August session shift it across."
+  />
+
+  <div #scroller class="road">
+    <div #track class="track">
+      <svg aria-hidden="true">
+        <path [attr.d]="road().path" stroke="#ffffff33" />
+        <path
+          [attr.d]="road().path"
+          stroke="#f6b900"
+          [style.stroke-dasharray]="road().totalLength"
+          [style.stroke-dashoffset]="road().totalLength - travelled()"
+        />
+      </svg>
+
+      @for (month of months; track month.short; let i = $index) {
+        <button
+          type="button"
+          [class.is-past]="i <= activeIndex()"
+          [attr.aria-pressed]="i === activeIndex()"
+          [style.left.px]="road().stops[i].x"
+          [style.top.px]="road().stops[i].y"
+          (click)="pick(i)"
+        >
+          {{ month.short }}
+        </button>
+      }
+
+      <div class="marker" [style.transform]="markerTransform()" aria-hidden="true">
+        <svg class="cap" viewBox="0 0 24 24">
+          <path d="M12 3 1 9l11 6 9-5v6h2V9zM5 13v4c2 3 12 3 14 0v-4l-7 4z" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rebuilt for every month so the cards flip in again -->
+  @for (month of [active()]; track month.short) {
+    <div class="tasks">
+      <div class="summary" [style.--index]="0">
+        <span>Month {{ activeIndex() + 1 }} of {{ months.length }}</span>
+        <h3>{{ month.title }}</h3>
+      </div>
+      @for (item of month.tasks; track item.task; let i = $index) {
+        <div class="task" [style.--index]="i + 1">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M5 13l5 5 9-11" />
+          </svg>
+          <b>{{ item.task }}</b>
+          <small>{{ item.owner }}</small>
+        </div>
+      }
+    </div>
+  }
+</section>

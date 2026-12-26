@@ -1,0 +1,39 @@
+<section class="band" id="roles">
+  <app-section-heading
+    title="Four people, four very different mornings"
+    lead="Pick a role to see what TaleemHub takes off their desk."
+  />
+
+  <div class="roles">
+    @for (role of roles; track role.name; let i = $index) {
+      <div class="role" [class.is-active]="i === activeIndex()">
+        <button
+          type="button"
+          [attr.aria-expanded]="i === activeIndex()"
+          (click)="activeIndex.set(i)"
+        >
+          {{ role.name }}
+        </button>
+
+        <div class="details">
+          <div>
+            <p>{{ role.summary }}</p>
+            <ul role="list">
+              @for (point of role.points; track point) {
+                <li>{{ point }}</li>
+              }
+            </ul>
+          </div>
+          <div class="tile">
+            @for (figure of role.figures; track figure.label) {
+              <div>
+                <span>{{ figure.label }}</span>
+                <b>{{ figure.value }}</b>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</section>

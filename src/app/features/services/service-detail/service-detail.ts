@@ -58,6 +58,7 @@ export class ServiceDetail {
       description: service.summary,
       path,
       image: service.image,
+      imageAlt: service.imageAlt,
     });
 
     this.seo.setJsonLd('service', {

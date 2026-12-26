@@ -1,0 +1,104 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  margin-top: 40px;
+  align-items: start;
+}
+
+.cards {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 26px;
+  display: grid;
+  gap: 12px;
+  animation: rise 0.5s var(--ease-soft);
+}
+
+.card.is-mine {
+  background: var(--color-navy-900);
+  color: #fff;
+}
+
+.card q {
+  quotes: none;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.card .rating {
+  color: #a87900;
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+
+.card.is-mine .rating {
+  color: var(--color-gold-500);
+}
+
+.card small {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+.stars {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.stars legend {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 0;
+}
+
+.stars input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  min-height: 1px;
+  height: 1px;
+}
+
+.stars label {
+  font-size: 36px;
+  line-height: 46px;
+  width: 44px;
+  color: #c3cadd;
+  cursor: pointer;
+  display: block;
+  transition:
+    color 0.15s,
+    transform 0.15s;
+}
+
+.stars label:hover,
+.stars label:hover ~ label,
+.stars input:checked ~ label {
+  color: var(--color-gold-500);
+}
+
+.stars label:hover {
+  transform: scale(1.15);
+}
+
+.stars input:focus-visible + label {
+  outline: 3px solid var(--color-navy-900);
+  border-radius: 8px;
+}
+
+@media (max-width: 860px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

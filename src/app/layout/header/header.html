@@ -1,127 +1,78 @@
-<header class="sticky top-0 z-50 border-b border-white/10 bg-navy-700">
-  <div class="container-page flex h-16 items-center justify-between gap-6">
-    <a routerLink="/" class="text-xl font-extrabold text-white" aria-label="TaleemHub home">
-      Taleem<span class="text-gold-500">Hub</span>
-    </a>
+<header>
+  <div class="bar">
+    <app-logo class="mr-auto" />
 
-    <!-- Desktop navigation -->
-    <nav class="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-      @for (item of navItems; track item.label) {
-        @if (item.children) {
-          <div class="group relative">
+    <nav class="menu" [class.is-open]="isMenuOpen()" id="main-menu" aria-label="Main">
+      @for (menu of menus; track menu.label) {
+        @if (menu.groups || menu.links) {
+          <div class="dropdown" [class.is-open]="openDropdown() === menu.label">
             <button
               type="button"
-              class="flex items-center gap-1 text-sm font-medium text-white/90 hover:text-gold-400"
-              aria-haspopup="true"
+              [attr.aria-expanded]="openDropdown() === menu.label"
+              (click)="toggleDropdown(menu.label)"
             >
-              {{ item.label }}
-              <svg class="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
-              </svg>
+              {{ menu.label }}
             </button>
-            <ul
-              class="invisible absolute left-0 top-full w-56 rounded-xl border border-gray-100 bg-white p-2 opacity-0 shadow-lg transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100"
-            >
-              @for (child of item.children; track child.label) {
-                <li>
-                  <a
-                    [routerLink]="child.path ?? '/'"
-                    [fragment]="child.fragment"
-                    class="block rounded-lg px-3 py-2 text-sm text-ink hover:bg-surface hover:text-navy-700"
-                  >
-                    {{ child.label }}
-                  </a>
-                </li>
+
+            <div class="panel" [class.mega]="menu.groups">
+              @for (group of menu.groups; track group.title) {
+                <div class="column">
+                  <p>{{ group.title }}</p>
+                  @for (link of group.links; track link.label) {
+                    <a routerLink="/" [fragment]="link.fragment" (click)="follow(link)">
+                      @if (link.icon) {
+                        <span class="icon-tile"><app-icon [name]="link.icon" /></span>
+                      }
+                      <span>
+                        {{ link.label }}
+                        <small>{{ link.description }}</small>
+                      </span>
+                    </a>
+                  }
+                </div>
               }
-            </ul>
+
+              @if (menu.highlight; as tour) {
+                <a class="tour" routerLink="/" [fragment]="tour.fragment" (click)="follow(tour)">
+                  <b>{{ tour.label }}</b>
+                  <small>{{ tour.description }}</small>
+                  <span class="tour-cta">{{ tour.cta }}</span>
+                </a>
+              }
+
+              @for (link of menu.links; track link.label) {
+                <a routerLink="/" [fragment]="link.fragment" (click)="follow(link)">
+                  {{ link.label }}
+                  <small>{{ link.description }}</small>
+                </a>
+              }
+            </div>
           </div>
         } @else {
-          <a
-            [routerLink]="item.path ?? '/'"
-            [fragment]="item.fragment"
-            class="text-sm font-medium text-white/90 hover:text-gold-400"
-          >
-            {{ item.label }}
-          </a>
+          <a routerLink="/" [fragment]="menu.fragment" (click)="follow(menu)">{{ menu.label }}</a>
         }
       }
     </nav>
 
-    <!-- Desktop actions -->
-    <div class="hidden items-center gap-3 lg:flex">
-      <a
-        [href]="site.portalUrl"
-        class="btn border border-white text-white hover:bg-white hover:text-navy-950"
-      >
-        Login to Portal
-      </a>
-      <a routerLink="/" fragment="request-demo" class="btn btn-primary">Request Demo</a>
-    </div>
+    <button type="button" class="btn btn-ghost login" (click)="login.open()">
+      <app-icon name="login" [size]="18" [strokeWidth]="2.2" />
+      Login to portal
+    </button>
+    <a routerLink="/" fragment="demo" class="btn btn-primary">Request a demo</a>
 
-    <!-- Mobile toggle -->
     <button
       type="button"
-      class="rounded-lg p-2 text-white hover:bg-white/10 lg:hidden"
+      class="burger"
+      aria-label="Open menu"
+      aria-controls="main-menu"
       [attr.aria-expanded]="isMenuOpen()"
-      aria-controls="mobile-menu"
-      aria-label="Toggle menu"
       (click)="toggleMenu()"
     >
-      <svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-        @if (isMenuOpen()) {
-          <path d="M6 6l12 12M18 6L6 18" />
-        } @else {
-          <path d="M4 7h16M4 12h16M4 17h16" />
-        }
-      </svg>
+      <app-icon name="menu" [size]="26" [strokeWidth]="2.4" />
     </button>
   </div>
 
-  <!-- Mobile menu -->
-  @if (isMenuOpen()) {
-    <div
-      id="mobile-menu"
-      class="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-white/10 bg-navy-700 lg:hidden"
-    >
-      <nav class="container-page flex flex-col py-4" aria-label="Mobile navigation">
-        @for (item of navItems; track item.label) {
-          @if (item.children) {
-            <p class="px-2 pb-1 pt-3 text-xs font-semibold uppercase tracking-wide text-white/60">
-              {{ item.label }}
-            </p>
-            @for (child of item.children; track child.label) {
-              <a
-                [routerLink]="child.path ?? '/'"
-                [fragment]="child.fragment"
-                class="rounded-lg px-4 py-2.5 text-sm text-white hover:bg-white/10"
-                (click)="closeMenu()"
-              >
-                {{ child.label }}
-              </a>
-            }
-          } @else {
-            <a
-             [routerLink]="item.path ?? '/'"
-              [fragment]="item.fragment"
-              class="rounded-lg px-2 py-2.5 text-sm font-medium text-white hover:bg-white/10"
-              (click)="closeMenu()"
-            >
-              {{ item.label }}
-            </a>
-          }
-        }
-        <div class="mt-4 flex flex-col gap-3">
-          <a
-            [href]="site.portalUrl"
-            class="btn border border-white text-white hover:bg-white hover:text-navy-950"
-          >
-            Login to Portal
-          </a>
-          <a routerLink="/" fragment="request-demo" class="btn btn-primary" (click)="closeMenu()">
-            Request Demo
-          </a>
-        </div>
-      </nav>
-    </div>
-  }
+  <i class="progress" [style.--progress]="scrollProgress()"></i>
 </header>
+
+<app-login-dialog #login />

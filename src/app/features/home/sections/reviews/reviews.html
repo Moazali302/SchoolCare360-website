@@ -1,0 +1,62 @@
+<section class="band bg-surface" id="reviews">
+  <app-section-heading
+    title="What schools say"
+    lead="Use TaleemHub at your school? Tell others how it went. The cards marked sample show the layout until real reviews arrive."
+  />
+
+  <div class="layout">
+    <div #cards class="cards">
+      @if (preview(); as review) {
+        <ng-container
+          [ngTemplateOutlet]="card"
+          [ngTemplateOutletContext]="{ $implicit: review, mine: true }"
+        />
+      }
+      @for (review of samples; track review.author) {
+        <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: review }" />
+      }
+    </div>
+
+    <form class="form-card on-light" [formGroup]="form" ngNativeValidate (ngSubmit)="showPreview()">
+      <h3 class="full">Write a review</h3>
+
+      <fieldset class="stars full">
+        <legend>Your rating</legend>
+        @for (rating of ratings; track rating) {
+          <input type="radio" formControlName="rating" [id]="'rating-' + rating" [value]="rating" />
+          <label
+            [for]="'rating-' + rating"
+            [attr.aria-label]="rating + (rating === 1 ? ' star' : ' stars')"
+            >★</label
+          >
+        }
+      </fieldset>
+
+      <label>
+        Your name
+        <input class="field" formControlName="name" required maxlength="60" autocomplete="name" />
+      </label>
+      <label>
+        School and role
+        <input class="field" formControlName="school" required maxlength="80" />
+      </label>
+      <label class="full">
+        Your review
+        <textarea class="field" formControlName="text" required maxlength="400"></textarea>
+      </label>
+
+      <button type="submit" class="btn btn-navy full">Preview my review</button>
+      <p class="note full" role="status">{{ status() }}</p>
+    </form>
+  </div>
+</section>
+
+<ng-template #card let-review let-mine="mine">
+  <div class="card" [class.is-mine]="mine">
+    <span class="rating" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">
+      {{ starsFor(review.rating) }}
+    </span>
+    <q>{{ review.text }}</q>
+    <small>{{ review.author }}</small>
+  </div>
+</ng-template>

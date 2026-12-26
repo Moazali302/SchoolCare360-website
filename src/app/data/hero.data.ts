@@ -1,27 +1,25 @@
-import { HeroContent } from '../shared/models/hero.model';
-
-export const HERO_CONTENT: HeroContent = {
-   backgroundImage: '/images/hero.webp',
-  backgroundImageSet: '/images/hero-mobile.webp 768w, /images/hero.webp 1920w',
-  titleStart: 'Know what is happening in your school,',
-  titleHighlight: 'every single day',
+export const HERO = {
+  title: 'Your whole school, open on one screen',
+  titleUrdu: 'پورا اسکول، ایک ہی اسکرین پر',
   description:
-    'Which teacher arrived? Whose fee is pending? Which student is falling behind? TaleemHub answers these from one dashboard, built for school owners and principals.',
-  primaryCta: 'Start 1-week free trial',
-  secondaryCta: 'Request Demo',
-  dashboardTitle: 'Principal’s morning view',
-  stats: [
-    { value: 18, suffix: '/20', label: 'Teachers present' },
-    { value: 94, suffix: '%', label: 'Student attendance' },
-    { value: 12, suffix: '', label: 'Fees pending', highlight: true },
-  ],
-  chartCaption: 'Sample data · monthly attendance trend',
-  bars: [
-    { label: 'Jan', value: 58 },
-    { label: 'Feb', value: 74 },
-    { label: 'Mar', value: 62 },
-    { label: 'Apr', value: 92 },
-    { label: 'May', value: 82 },
-    { label: 'Jun', value: 100 },
-  ],
+    'TaleemHub joins the admin office, the classroom and the family phone. Mark a register, issue a voucher or publish a result once, and everyone who needs it sees it.',
+  image: {
+    src: '/images/home/dashboard.webp',
+    srcset: '/images/home/dashboard-sm.webp 900w, /images/home/dashboard.webp 1560w',
+    sizes: '(max-width: 980px) 100vw, 760px',
+    alt: 'TaleemHub admin dashboard with student totals, fee analytics and December fee status',
+  },
 };
+
+export const FEATURE_STRIP = [
+  'Attendance',
+  'Fee vouchers',
+  'Result cards',
+  'Timetables',
+  'Payroll',
+  'Admissions',
+  'Complaints',
+  'Leaves',
+  'Announcements',
+  'Reports',
+];

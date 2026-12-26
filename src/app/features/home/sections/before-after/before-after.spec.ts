@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { BeforeAfter } from './before-after';
 
 describe('BeforeAfter', () => {
@@ -8,6 +9,7 @@ describe('BeforeAfter', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [BeforeAfter],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(BeforeAfter);

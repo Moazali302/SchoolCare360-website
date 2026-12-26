@@ -1,33 +1,36 @@
-import { FeeOverviewContent } from '../shared/models/home-content.model';
+import { FeeMonth } from '../shared/models/home-sections.model';
 
-export const FEE_OVERVIEW: FeeOverviewContent = {
-  title: 'Fee collection and revenue, clearly',
-  description:
-    'Fees keep a school running: salaries, rent and bills all depend on them. Yet many owners learn the real position only after hours of checking registers and receipts. TaleemHub keeps a fee record for every student from admission, so you can compare what was expected with what was collected, see the outstanding amount and follow up while there is still time. Parents can check their balance and vouchers in their portal, which means fewer disputes at the office window.',
-  expected: 500000,
-  collected: 400000,
-  labels: {
-    expected: 'Expected this month',
-    collected: 'Collected revenue',
-    pending: 'Pending',
-  },
-  chartTitle: 'Expected vs collected',
-  chartLegend: 'Grey: expected · Navy: collected',
-  rateLabel: 'Collection rate',
-  months: [
-    { label: 'Jul', collectedPercent: 86 },
-    { label: 'Aug', collectedPercent: 90 },
-    { label: 'Sep', collectedPercent: 84 },
-    { label: 'Oct', collectedPercent: 92 },
-    { label: 'Nov', collectedPercent: 90 },
-    { label: 'Dec', collectedPercent: 80 },
+/** Sample figures in rupees. The last month is the one the sample voucher belongs to. */
+export const FEE_MONTHS: FeeMonth[] = [
+  { name: 'July', collected: 1520000, pending: 460000, overdue: 420000 },
+  { name: 'August', collected: 1610000, pending: 440000, overdue: 350000 },
+  { name: 'September', collected: 1480000, pending: 490000, overdue: 430000 },
+  { name: 'October', collected: 1690000, pending: 410000, overdue: 300000 },
+  { name: 'November', collected: 1750000, pending: 370000, overdue: 280000 },
+  { name: 'December', collected: 1728000, pending: 360000, overdue: 312000 },
+];
+
+export const SAMPLE_VOUCHER = {
+  school: 'Crescent Model School',
+  period: 'Fee voucher, December 2026',
+  student: { name: 'Ayaan Malik', className: '6-A' },
+  lines: [
+    { label: 'Tuition', amount: 6500 },
+    { label: 'Exam fee', amount: 800 },
+    { label: 'Sibling discount', amount: -500 },
   ],
-  scheduleTitle: 'Example monthly fee schedule',
-  schedule: [
-    { day: '1st', description: 'Vouchers are ready for students.', tone: 'navy' },
-    { day: '5th', description: 'Parents get a reminder (Advanced and Premium).', tone: 'navy' },
-    { day: '10th', description: 'Due date. Payments are recorded.', tone: 'gold' },
-    { day: '11th onward', description: 'Office follows up on pending balances.', tone: 'gold' },
-  ],
-  note: 'All amounts, dates and charts here are sample data.',
+  total: 6800,
 };
+
+export const PAYMENT_METHODS = [
+  { name: 'JazzCash', paidBy: 'JazzCash' },
+  { name: 'EasyPaisa', paidBy: 'EasyPaisa' },
+  { name: 'Cash at counter', paidBy: 'cash at the counter' },
+];
+
+export const PAYMENT_STEPS = [
+  'Voucher issued',
+  'Payment recorded',
+  'Receipt sent',
+  'Office graph updated',
+];

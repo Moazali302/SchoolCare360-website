@@ -1,0 +1,121 @@
+<section class="band story" id="mobile">
+  <app-section-heading
+    title="Follow one student through the year"
+    lead="Ayaan joins Class 6 in April. Scroll down to see what his family’s phone shows, and what the school sees at the same moment."
+  />
+  <span class="badge">Mobile app coming soon. This is a design preview.</span>
+
+  <div class="track">
+    <div
+      class="pin"
+      [class]="active().tone"
+      [style.--chapter]="activeIndex()"
+      [style.--tilt]="active().tiltDeg + 'deg'"
+      aria-hidden="true"
+    >
+      <app-phone class="story-phone">
+        @for (chapter of chapters; track chapter.title; let i = $index) {
+          <div
+            class="screen"
+            [class.is-active]="i === activeIndex()"
+            [class.is-past]="i < activeIndex()"
+          >
+            <app-phone-header
+              time="9:41"
+              [subtitle]="chapter.screen.subtitle"
+              [title]="chapter.screen.title"
+            />
+            <div class="mock-body">
+              @for (block of chapter.screen.blocks; track $index; let n = $index) {
+                @switch (block.kind) {
+                  @case ('row') {
+                    <div class="mock-card mock-row" [style.--index]="n">
+                      <div>
+                        <b>{{ block.title }}</b><br />
+                        <small>{{ block.detail }}</small>
+                      </div>
+                      @if (block.tag; as tag) {
+                        <span class="pill" [class.pill-warning]="tag.tone === 'warning'">
+                          {{ tag.text }}
+                        </span>
+                      }
+                    </div>
+                  }
+                  @case ('amount') {
+                    <div class="mock-card" [class.text-center]="block.centered" [style.--index]="n">
+                      <small>{{ block.label }}</small>
+                      <div class="mock-amount">{{ block.amount }}</div>
+                    </div>
+                  }
+                  @case ('subjects') {
+                    <div class="mock-card grid gap-[1em]" [style.--index]="n">
+                      @for (subject of block.subjects; track subject.name) {
+                        <div>
+                          <div class="mock-row">
+                            <span>{{ subject.name }}</span>
+                            <b>{{ subject.score }}</b>
+                          </div>
+                          <div class="bar"><i [style.--value]="subject.score + '%'"></i></div>
+                        </div>
+                      }
+                    </div>
+                  }
+                  @case ('promotion') {
+                    <div class="mock-card" [style.--index]="n">
+                      <div class="promotion">
+                        <span>{{ block.from }}</span>
+                        <span>→</span>
+                        <span>{{ block.to }}</span>
+                      </div>
+                    </div>
+                  }
+                  @case ('success') {
+                    <div class="tick" [style.--index]="n">
+                      <svg
+                        viewBox="0 0 24 24"
+                        width="55%"
+                        fill="none"
+                        stroke="#fff"
+                        stroke-width="3"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M5 13l5 5 9-11" />
+                      </svg>
+                    </div>
+                  }
+                }
+              }
+            </div>
+          </div>
+        }
+      </app-phone>
+
+      <!-- Rebuilt for every chapter so the callouts pop in again -->
+      @for (chapter of [active()]; track chapter.title) {
+        <div class="callout top">
+          <small>{{ chapter.callouts.top.who }}</small>
+          {{ chapter.callouts.top.what }}
+        </div>
+        <div class="callout bottom">
+          <small>{{ chapter.callouts.bottom.who }}</small>
+          {{ chapter.callouts.bottom.what }}
+        </div>
+      }
+    </div>
+
+    <div #list class="chapters" [style.--progress]="progress()">
+      @for (chapter of chapters; track chapter.title; let i = $index) {
+        <article #item class="chapter" [class.is-active]="i === activeIndex()">
+          <h3>{{ chapter.title }}</h3>
+          <p>{{ chapter.description }}</p>
+          <ul class="tick-list" role="list">
+            @for (point of chapter.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+        </article>
+      }
+    </div>
+  </div>
+</section>

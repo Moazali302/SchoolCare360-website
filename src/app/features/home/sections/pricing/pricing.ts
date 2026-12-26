@@ -4,12 +4,13 @@ import { RouterLink } from '@angular/router';
 import { SITE } from '../../../../core/config/site.config';
 import { SeoService } from '../../../../core/services/seo.service';
 import { PLAN_COMPARISON, PRICING_HEADER, PRICING_PLANS } from '../../../../data/pricing.data';
-import { Reveal } from '../../../../shared/directives/reveal';
+import { SectionHeading } from '../../../../shared/ui/section-heading/section-heading';
 
 @Component({
   selector: 'app-pricing',
-  imports: [DecimalPipe, RouterLink, Reveal],
+  imports: [DecimalPipe, RouterLink, SectionHeading],
   templateUrl: './pricing.html',
+  styleUrl: './pricing.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Pricing {
@@ -22,6 +23,8 @@ export class Pricing {
       '@context': 'https://schema.org',
       '@type': 'SoftwareApplication',
       name: SITE.name,
+      description: SITE.description,
+      url: SITE.url,
       applicationCategory: 'EducationalApplication',
       operatingSystem: 'Web',
       offers: PRICING_PLANS.map((plan) => ({

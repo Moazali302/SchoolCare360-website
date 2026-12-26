@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Pricing } from './pricing';
 
 describe('Pricing', () => {
@@ -8,6 +9,7 @@ describe('Pricing', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [Pricing],
+      providers: [provideRouter([])],
     }).compileComponents();
 
     fixture = TestBed.createComponent(Pricing);
@@ -17,5 +19,11 @@ describe('Pricing', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('shows the price of every plan', () => {
+    const host: HTMLElement = fixture.nativeElement;
+    const amounts = Array.from(host.querySelectorAll('.amount'), (el) => el.textContent?.trim());
+    expect(amounts).toEqual(['Rs 2,500', 'Rs 4,000', 'Rs 7,000']);
   });
 });

@@ -1,0 +1,29 @@
+<section class="band print-room bg-gold-500 [--lead-color:#3b3410]" id="print">
+  <div class="layout">
+    <app-section-heading
+      title="Still need it on paper?"
+      lead="Print vouchers, result cards and ID cards with your school’s name and the student’s details already in place. One student or a whole class."
+    />
+
+    <div class="fan" appReveal>
+      @for (paper of papers; track paper.title) {
+        <div class="paper" [style.--offset]="paper.offset" [style.--tilt]="paper.tilt">
+          <b>{{ paper.title }}</b>
+          @if (paper.portrait) {
+            <svg viewBox="0 0 80 64" width="100%" aria-hidden="true">
+              <rect width="80" height="64" rx="6" fill="#dfe6fa" />
+              <circle cx="40" cy="25" r="12" fill="#1e3c8c" />
+              <path d="M16 64c2-18 12-24 24-24s22 6 24 24z" fill="#13235f" />
+            </svg>
+          }
+          @for (row of paper.rows; track row.label) {
+            <div>
+              {{ row.label }}
+              <span>{{ row.value }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</section>

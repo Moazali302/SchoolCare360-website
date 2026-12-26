@@ -1,0 +1,110 @@
+<section class="band demo" id="demo">
+  <div>
+    <app-section-heading
+      title="Contact us"
+      lead="Ask a question or book a walk-through of the admin, teacher and parent portals."
+    />
+
+    <div class="ways">
+      <a [href]="site.whatsappUrl" target="_blank" rel="noopener noreferrer">
+        <span><app-icon name="whatsapp" /></span>
+        <span>
+          <small>WhatsApp</small>
+          <b>{{ site.phoneLocal }}</b>
+        </span>
+      </a>
+      <a [href]="site.phoneHref">
+        <span><app-icon name="phone" [strokeWidth]="2" /></span>
+        <span>
+          <small>Phone</small>
+          <b>{{ site.phoneLocal }}</b>
+        </span>
+      </a>
+      <a [href]="'mailto:' + site.email">
+        <span><app-icon name="mail" [strokeWidth]="2" /></span>
+        <span>
+          <small>Email</small>
+          <b>{{ site.email }}</b>
+        </span>
+      </a>
+    </div>
+
+    <div class="social">
+      @for (page of site.social; track page.name) {
+        @if (page.url) {
+          <a
+            [href]="page.url"
+            target="_blank"
+            rel="noopener noreferrer"
+            [attr.aria-label]="page.name"
+          >
+            <app-icon [name]="page.icon" />
+          </a>
+        } @else {
+          <button
+            type="button"
+            [attr.aria-label]="page.name"
+            (click)="socialStatus.set('Our ' + page.name + ' page is opening soon.')"
+          >
+            <app-icon [name]="page.icon" />
+          </button>
+        }
+      }
+    </div>
+    <p class="note mt-3" role="status">{{ socialStatus() }}</p>
+  </div>
+
+  <form
+    class="form-card on-light"
+    [formGroup]="form"
+    ngNativeValidate
+    (ngSubmit)="prepareMessage()"
+  >
+    <label>
+      Your name
+      <input class="field" formControlName="name" required autocomplete="name" />
+    </label>
+    <label>
+      Email
+      <input class="field" type="email" formControlName="email" required autocomplete="email" />
+    </label>
+    <label>
+      Phone or WhatsApp
+      <input class="field" type="tel" formControlName="phone" required autocomplete="tel" />
+    </label>
+    <label>
+      School name
+      <input class="field" formControlName="school" required autocomplete="organization" />
+    </label>
+    <label class="full">
+      I would like to
+      <select class="field" formControlName="request">
+        @for (request of requests; track request) {
+          <option [value]="request">{{ request }}</option>
+        }
+      </select>
+    </label>
+    <label class="full">
+      Message
+      <textarea class="field" formControlName="message"></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-navy full">Prepare my message</button>
+    <p class="note full" role="status">
+      @if (sendLinks(); as links) {
+        Your message is ready.
+        <a
+          class="font-bold underline"
+          [href]="links.whatsapp"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Send on WhatsApp</a
+        >
+        or <a class="font-bold underline" [href]="links.email">send by email</a>.
+      } @else {
+        Next, you choose WhatsApp or email to send it.
+      }
+    </p>
+  </form>
+</section>
