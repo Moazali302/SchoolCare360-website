@@ -1,28 +1,29 @@
-import { ComparisonRow } from '../shared/models/home-content.model';
+import { JobComparison } from '../shared/models/home-sections.model';
 
-export const BEFORE_AFTER = {
-  title: 'Before and after TaleemHub',
-  columns: { task: 'School task', manual: 'Manual way', withApp: 'With TaleemHub' },
-  rows: [
-    {
-      task: 'Attendance',
-      manual: 'Paper registers, totals at month end',
-      withApp: 'Marked daily, reports compiled automatically',
-    },
-    {
-      task: 'Fees',
-      manual: 'Searching ledgers for defaulters',
-      withApp: 'Pending list and reminders',
-    },
-    {
-      task: 'Results',
-      manual: 'Hand-made sheets, parents wait',
-      withApp: 'Teacher enters, you approve, parents receive',
-    },
-    {
-      task: 'Parent updates',
-      manual: 'Scattered calls and groups',
-      withApp: 'WhatsApp messages from one system',
-    },
-  ] satisfies ComparisonRow[],
-};
+export const JOB_COMPARISONS: JobComparison[] = [
+  {
+    job: 'A child is absent',
+    manual: ['Mark the register', 'Carry it to the office', 'Look up the number', 'Call home'],
+    withApp: ['Mark the class', 'Family is notified'],
+  },
+  {
+    job: 'Three siblings, one fee',
+    manual: ['Find three cards', 'Add them up', 'Work out the discount', 'Write three receipts'],
+    withApp: ['Open the family', 'Take one payment'],
+  },
+  {
+    job: 'Who has not paid?',
+    manual: ['Open the fee register', 'Check page by page', 'Write out a list'],
+    withApp: ['Open the dues list'],
+  },
+  {
+    job: 'Making result cards',
+    manual: ['Collect mark sheets', 'Copy into Excel', 'Total and check', 'Type each card'],
+    withApp: ['Teachers enter marks', 'Print the class'],
+  },
+  {
+    job: 'The owner is travelling',
+    manual: ['Call the office', 'Wait for the figures'],
+    withApp: ['Open the dashboard'],
+  },
+];
