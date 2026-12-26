@@ -7,6 +7,7 @@ export interface SeoConfig {
   description: string;
   path?: string;
   image?: string;
+  imageAlt?: string;
   noIndex?: boolean;
 }
 
@@ -30,11 +31,13 @@ export class SeoService {
 
     this.meta.updateTag({ property: 'og:type', content: 'website' });
     this.meta.updateTag({ property: 'og:site_name', content: SITE.name });
+    this.meta.updateTag({ property: 'og:locale', content: SITE.locale });
     this.meta.updateTag({ property: 'og:title', content: config.title });
     this.meta.updateTag({ property: 'og:description', content: config.description });
     this.meta.updateTag({ property: 'og:url', content: url });
     this.meta.updateTag({ property: 'og:image', content: image });
 
+    this.meta.updateTag({ property: 'og:image:alt', content: config.imageAlt ?? config.title });
     this.meta.updateTag({ name: 'twitter:card', content: 'summary_large_image' });
     this.meta.updateTag({ name: 'twitter:title', content: config.title });
     this.meta.updateTag({ name: 'twitter:description', content: config.description });

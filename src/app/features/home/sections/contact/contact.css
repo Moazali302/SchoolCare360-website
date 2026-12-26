@@ -1,0 +1,83 @@
+.demo {
+  --lead-color: #d3dbf6;
+  --note-color: #d3dbf6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  background: linear-gradient(165deg, var(--color-navy-700), var(--color-navy-950));
+  color: #fff;
+}
+
+@media (max-width: 860px) {
+  .demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ways {
+  display: grid;
+  gap: 4px;
+  margin-top: 28px;
+}
+
+.ways a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+
+.ways a > span:first-child {
+  flex: none;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: #ffffff1c;
+  display: grid;
+  place-items: center;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+.ways a:hover > span:first-child {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+}
+
+.ways small {
+  display: block;
+  color: #c9d2f0;
+  font-size: 14px;
+}
+
+.ways b {
+  font-size: 18px;
+}
+
+.social {
+  display: flex;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.social :is(a, button) {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1.5px solid #ffffff59;
+  background: none;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  transition: 0.2s;
+}
+
+.social :is(a, button):hover {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+  border-color: var(--color-gold-500);
+  transform: translateY(-4px);
+}

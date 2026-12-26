@@ -1,0 +1,65 @@
+<section class="band bg-surface" id="features">
+  <app-section-heading
+    title="Eight modules, one student record"
+    lead="Whichever module you open, you are looking at the same student. Update something once and every screen agrees."
+  />
+
+  <div
+    class="overview"
+    appReveal
+    [appAutoplay]="2800"
+    [autoplayStopped]="takenOver()"
+    (autoplayTick)="showNext()"
+  >
+    <ng-container
+      [ngTemplateOutlet]="column"
+      [ngTemplateOutletContext]="{ $implicit: leftModules }"
+    />
+
+    <div class="record">
+      <div class="record-head">
+        <span class="avatar" aria-hidden="true">AM</span>
+        <div>
+          <h3>Ayaan Malik</h3>
+          <small>Class 6-A, sample record</small>
+        </div>
+      </div>
+      <dl>
+        @for (module of modules; track module.title) {
+          <div [class.is-active]="module === active()">
+            <dt>{{ module.record.label }}</dt>
+            <dd>{{ module.record.value }}</dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    <ng-container
+      [ngTemplateOutlet]="column"
+      [ngTemplateOutletContext]="{ $implicit: rightModules }"
+    />
+  </div>
+</section>
+
+<ng-template #column let-modules>
+  <ul role="list">
+    @for (module of modules; track module.title) {
+      <li>
+        <a
+          routerLink="/"
+          [fragment]="module.fragment"
+          [class.is-active]="module === active()"
+          (pointerenter)="pick(module)"
+          (focus)="pick(module)"
+          (click)="follow(module)"
+        >
+          <span class="icon-tile"><app-icon [name]="module.icon" /></span>
+          <span>
+            <b>{{ module.title }}</b>
+            <small>{{ module.description }}</small>
+          </span>
+        </a>
+      </li>
+    }
+  </ul>
+</ng-template>

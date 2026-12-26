@@ -35,21 +35,6 @@ export const DOCS = {
   ],
 };
 
-export const ABOUT = {
-  title: 'More than software. A partner for your school.',
-  paragraphs: [
-    'TaleemHub is a school management platform for owners and principals. Many schools still run on paper registers, scattered spreadsheets and busy WhatsApp groups, and the owner is left asking basic questions: who came today, who has paid, how are the results? We built TaleemHub to answer them from one place.',
-    'The platform brings admissions, attendance, fees, exams, timetables and parent communication together. Admins, teachers, students and parents each get their own portal, so everyone sees what they need and nothing more.',
-    'We do not want to hand you a tool and disappear. Our personal assistant answers your queries, your first week is free, and we grow with your school.',
-  ],
-  stats: [
-    { value: '3', label: 'Plans to fit your size' },
-    { value: '4', label: 'Role-based portals' },
-    { value: '8', label: 'Connected services' },
-    { value: '1 week', label: 'Free trial' },
-  ],
-};
-
 export const SECURITY = {
   title: 'Your data stays yours, and stays safe',
   subtitle:
@@ -77,15 +62,37 @@ export const PARTNER = {
 };
 
 export const FAQ = {
-  title: 'Questions? We’ve got you.',
-  subtitle: 'Straight answers to what school owners usually ask before getting started.',
+  title: 'Before you ask the principal',
   items: [
-    { question: 'Is my school’s data private?', answer: 'Each school’s data is kept separate. Users sign in with a password and email code, and see only what their role allows.' },
-    { question: 'My staff are not technical. Can they use it?', answer: 'Each role gets its own simple portal with only the tasks it needs. Request a demo to see it with your team.' },
-    { question: 'What if my school grows beyond the plan limit?', answer: 'Move to a higher plan. Premium has no student or teacher limit.' },
-    { question: 'Can I try before paying?', answer: 'Yes, there is a 1-week free trial.' },
-    { question: 'How much does it cost?', answer: 'Rs 2,500, Rs 4,000 or Rs 7,000 per month, depending on your school’s size and the features you need.' },
-    { question: 'How do parents see results and fees?', answer: 'Through the Student portal. Advanced and Premium plans also send WhatsApp notifications.' },
-    { question: 'Who helps if we get stuck?', answer: 'Every plan comes with a personal assistant for your queries.' },
+    {
+      question: 'Do parents have to install anything?',
+      answer:
+        'No. The parent portal opens in the phone’s browser, and notices can arrive on WhatsApp or email.',
+    },
+    {
+      question: 'Is there a mobile app?',
+      answer:
+        'Not yet. It is planned, and the preview above shows where the design is heading. The portals already work in a phone browser.',
+    },
+    {
+      question: 'Can a parent with three children use one login?',
+      answer:
+        'Yes. Each child appears under the same account with their own attendance, fees and results.',
+    },
+    {
+      question: 'Can we keep taking cash?',
+      answer:
+        'Yes. The office records a cash payment against the voucher, and the family sees it as paid just like a wallet payment.',
+    },
+    {
+      question: 'How does GPS attendance work?',
+      answer:
+        'When a teacher checks in, the phone’s location is compared with the campus. A check-in from elsewhere isn’t accepted.',
+    },
+    {
+      question: 'Is our data kept apart from other schools?',
+      answer:
+        'Yes. Each school works in its own space, and its users can only open that school’s records.',
+    },
   ],
 };

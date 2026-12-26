@@ -1,0 +1,137 @@
+<section class="band band-dark attendance" id="attendance">
+  <app-section-heading
+    title="One tap in class. The office and home both know."
+    lead="Watch a register being marked, or take over and tap P or A yourself."
+  />
+
+  <div
+    class="sync"
+    [appAutoplay]="4200"
+    [autoplayStopped]="takenOver()"
+    (autoplayTick)="playNext()"
+  >
+    <figure>
+      <div class="register">
+        <app-phone-header class="pt-3.5" subtitle="Class 6-A, first period" title="Attendance" />
+        <div class="mock-body students">
+          @for (student of students(); track student.name; let i = $index) {
+            @let isLast = lastMark()?.index === i;
+            <div class="student" [class.is-current]="isLast">
+              <span>{{ student.name }}</span>
+              <button
+                type="button"
+                [class.is-tapped]="isLast && !student.absent"
+                [attr.aria-label]="student.name + ' present'"
+                [attr.aria-pressed]="!student.absent"
+                (click)="markByHand(i, false)"
+              >
+                P
+              </button>
+              <button
+                type="button"
+                class="absent"
+                [class.is-tapped]="isLast && student.absent"
+                [attr.aria-label]="student.name + ' absent'"
+                [attr.aria-pressed]="student.absent"
+                (click)="markByHand(i, true)"
+              >
+                A
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+      <figcaption>Teacher’s register</figcaption>
+    </figure>
+
+    <div class="wire" aria-hidden="true">
+      @for (count of [sentToOffice()]; track count) {
+        <i [class.is-sending]="count > 0"></i>
+      }
+    </div>
+
+    <div class="office">
+      <div class="office-head">
+        <h3>School office</h3>
+        <span class="live-badge">Live</span>
+      </div>
+
+      <div class="gauge">
+        <div class="dial">
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <circle cx="60" cy="60" r="52" stroke="#e6e9f4" />
+            <circle
+              class="dial-value"
+              cx="60"
+              cy="60"
+              r="52"
+              [attr.stroke-dasharray]="ringLength"
+              [style.stroke-dashoffset]="ringOffset()"
+            />
+          </svg>
+          <p>
+            <b>{{ presentCount() }}</b>
+            of {{ classSize }} present
+          </p>
+        </div>
+        <div class="seats" aria-hidden="true">
+          @for (absent of seats(); track $index) {
+            <i [class.is-absent]="absent"></i>
+          }
+        </div>
+      </div>
+
+      <ul class="log" role="list">
+        @for (entry of visibleLog(); track entry.id) {
+          <li>
+            <b>8:05</b>
+            <span
+              >{{ entry.student.name }} marked
+              {{ entry.student.absent ? 'absent' : 'present' }}</span
+            >
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="wire" aria-hidden="true">
+      @for (count of [sentToFamily()]; track count) {
+        <i [class.is-sending]="count > 0"></i>
+      }
+    </div>
+
+    <figure>
+      <app-phone>
+        <app-phone-header time="8:06" subtitle="Crescent Model School" [title]="phone().owner" />
+        <div class="chat" aria-live="polite">
+          <div class="chat-day">Yesterday</div>
+          @for (message of earlierMessages; track message.text) {
+            <div class="chat-message is-old">
+              {{ message.text }}
+              <small>{{ message.time }}</small>
+            </div>
+          }
+          <div class="chat-day">Today</div>
+          @for (message of phone().messages; track phone().owner + message + $index) {
+            <div class="chat-message">
+              {{ message }}
+              <small>8:06 am</small>
+            </div>
+          }
+          @if (phone().typing) {
+            <div class="chat-message is-typing"><i></i><i></i><i></i></div>
+          }
+        </div>
+      </app-phone>
+      <figcaption>Family’s phone</figcaption>
+    </figure>
+  </div>
+
+  <div class="footer-row">
+    <button type="button" class="btn btn-primary" (click)="replay()">Play the demo</button>
+    <p class="note max-w-[62ch]">
+      Teachers’ own check-in uses GPS, so it only works on campus. Names and figures on this page
+      are samples.
+    </p>
+  </div>
+</section>
