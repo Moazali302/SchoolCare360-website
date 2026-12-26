@@ -1,0 +1,122 @@
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 1240px;
+  padding-inline: 20px;
+}
+
+/* Full-width section whose content lines up with container-page. */
+@utility band {
+  padding: clamp(64px, 8vw, 112px) max(20px, calc((100vw - 1200px) / 2));
+}
+
+@utility band-dark {
+  --lead-color: #c9d2f0;
+  --note-color: #b3bee4;
+  background: var(--color-navy-900);
+  color: #fff;
+}
+
+/* A white panel inside a dark band. */
+@utility on-light {
+  --lead-color: var(--color-muted);
+  --note-color: var(--color-muted);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+@utility lead {
+  color: var(--lead-color);
+  font-size: 17px;
+  max-width: 58ch;
+  margin-top: 16px;
+}
+
+@utility note {
+  color: var(--note-color);
+  font-size: 13px;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: 12px;
+  border: 1.5px solid transparent;
+  font-weight: 600;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+
+  &:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@utility btn-primary {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+}
+
+@utility btn-navy {
+  background: var(--color-navy-900);
+  color: #fff;
+}
+
+@utility btn-ghost {
+  border-color: #ffffff66;
+  color: #fff;
+}
+
+/* List with drawn tick marks. Set --tick-color to change them. */
+@utility tick-list {
+  & > li {
+    position: relative;
+    padding-left: 28px;
+  }
+
+  & > li::before {
+    content: '';
+    box-sizing: content-box;
+    position: absolute;
+    left: 4px;
+    top: 5px;
+    width: 7px;
+    height: 12px;
+    border: solid var(--tick-color, var(--color-gold-500));
+    border-width: 0 3px 3px 0;
+    rotate: 42deg;
+  }
+}
+
+@utility pill {
+  padding: 0.2em 0.7em;
+  border-radius: 1em;
+  background: #dcf3e6;
+  color: var(--color-success);
+  font-size: 0.82em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@utility pill-warning {
+  background: var(--color-gold-100);
+  color: var(--color-gold-800);
+}
+
+@utility icon-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 13px;
+  background: #e6ebfb;
+  color: var(--color-navy-700);
+  transition:
+    background 0.3s,
+    color 0.3s;
+}

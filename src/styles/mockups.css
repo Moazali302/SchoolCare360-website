@@ -1,0 +1,110 @@
+/* Building blocks for the app previews. Sizes are in em, so they scale with the phone. */
+@layer components {
+  .mock-body {
+    display: grid;
+    align-content: start;
+    gap: 0.75em;
+    padding: 1.1em;
+  }
+
+  .mock-card {
+    padding: 0.95em 1.05em;
+    border-radius: 1.1em;
+    background: #fff;
+    box-shadow: 0 0.1em 0.4em #13235f14;
+  }
+
+  .mock-card small {
+    color: var(--color-muted);
+    font-size: 0.88em;
+  }
+
+  .mock-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6em;
+  }
+
+  .mock-amount {
+    font: 800 1.9em/1.15 var(--font-display);
+  }
+
+  .mock-button {
+    padding: 0.85em;
+    border-radius: 0.9em;
+    background: var(--color-navy-900);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.7em;
+    padding: 1em 1em 2.2em;
+    background: #e7ecf8;
+  }
+
+  .chat-day {
+    align-self: center;
+    padding: 0.25em 0.9em;
+    border-radius: 1em;
+    background: #fff9;
+    color: var(--color-muted);
+    font-size: 0.85em;
+  }
+
+  .chat-message {
+    padding: 0.8em 1em;
+    border-radius: 0.3em 1.1em 1.1em;
+    background: #fff;
+    box-shadow: 0 0.1em 0.2em #0001;
+    animation: pop 0.45s var(--ease-pop);
+  }
+
+  .chat-message small {
+    display: block;
+    color: var(--color-muted);
+    font-size: 0.82em;
+    text-align: right;
+  }
+
+  .chat-message.is-old {
+    background: #ffffffb0;
+    animation: none;
+  }
+
+  .chat-message.is-typing {
+    display: flex;
+    align-self: flex-start;
+    gap: 0.35em;
+    padding: 1em;
+  }
+
+  .is-typing i {
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: var(--color-muted);
+    animation: typing-dot 0.8s infinite alternate;
+  }
+
+  .is-typing i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .is-typing i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
+
+@keyframes typing-dot {
+  to {
+    transform: translateY(-0.4em);
+    opacity: 0.4;
+  }
+}

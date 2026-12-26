@@ -1,0 +1,25 @@
+/* Keyframes shared by more than one component. */
+@keyframes rise {
+  from {
+    transform: translateY(46px);
+  }
+}
+
+@keyframes enter-up {
+  from {
+    transform: translateY(2.4em);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.7) translateY(30px);
+    transform-origin: 0 100%;
+  }
+}
+
+/* Added by the appReveal directive when the element scrolls into view. */
+.is-revealed {
+  animation: rise 0.8s var(--ease-soft);
+}

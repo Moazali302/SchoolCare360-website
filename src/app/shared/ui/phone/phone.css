@@ -1,0 +1,79 @@
+/* Every size inside is in em, so --phone-width scales the whole device. */
+:host {
+  --phone-width: 290px;
+  position: relative;
+  display: block;
+  flex: none;
+  width: var(--phone-width);
+  aspect-ratio: 440/930;
+  padding: 0.62em;
+  border-radius: 3.9em;
+  background: linear-gradient(120deg, #8d93a3, #e4e7ee 18%, #777e90 46%, #cfd4de 80%, #6d7487);
+  box-shadow:
+    inset 0 0 0 0.1em #fff6,
+    inset 0 0 0 0.32em #171b28,
+    0 2.4em 4em -1.4em #050c2c99;
+  font-size: calc(var(--phone-width) / 22);
+}
+
+/* Side buttons */
+:host::before,
+:host::after {
+  content: '';
+  position: absolute;
+  width: 0.22em;
+  border-radius: 0.2em;
+  background: #858c9d;
+}
+
+:host::before {
+  left: -0.2em;
+  top: 9em;
+  height: 3.2em;
+  box-shadow:
+    0 4.2em #858c9d,
+    0 -3.6em 0 -0.02em #858c9d;
+}
+
+:host::after {
+  right: -0.2em;
+  top: 11em;
+  height: 5em;
+}
+
+.display {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 3.3em;
+  background: #f3f5fc;
+  color: var(--color-ink);
+  line-height: 1.35;
+}
+
+/* Camera cut-out and home bar */
+.display::before,
+.display::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  translate: -50%;
+  border-radius: 1em;
+}
+
+.display::before {
+  z-index: 3;
+  top: 0.75em;
+  width: 5.6em;
+  height: 1.6em;
+  background: #000;
+}
+
+.display::after {
+  bottom: 0.5em;
+  width: 7em;
+  height: 0.3em;
+  background: #0007;
+}
