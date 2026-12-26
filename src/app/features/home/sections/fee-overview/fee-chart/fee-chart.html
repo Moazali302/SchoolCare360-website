@@ -1,0 +1,49 @@
+<div class="panel on-light" appReveal>
+  <div>
+    <h3>Every rupee billed, month by month</h3>
+    <p class="note mt-1 !text-[15px]">
+      Choose a month. Pay the voucher above and watch December change. Sample figures.
+    </p>
+
+    <div class="plot">
+      @for (line of gridLines; track line.label) {
+        <span [style.top]="line.top"
+          ><b>{{ line.label }}</b></span
+        >
+      }
+      <div class="columns">
+        @for (month of months(); track month.name; let i = $index) {
+          <button
+            type="button"
+            [attr.aria-pressed]="i === selectedIndex()"
+            [style.--index]="i"
+            (click)="select(i)"
+          >
+            <!-- Stacked from the top down -->
+            @for (part of [month.parts[2], month.parts[1], month.parts[0]]; track part.tone) {
+              <i [class]="part.tone" [style.--value]="part.height"></i>
+            }
+            <span
+              >{{ month.name.slice(0, 3)
+              }}<em class="sr-only">, {{ month.rate }}% collected</em></span
+            >
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <div class="summary" aria-live="polite">
+    <h3>{{ selected().name }}</h3>
+    <p class="rate">{{ selected().rate }}%</p>
+    <p class="note !text-[15px]">of the month’s fees collected</p>
+    <dl>
+      @for (part of selected().parts; track part.label + settledAmount()) {
+        <div [class.is-changed]="justChanged() && part.tone !== 'overdue'">
+          <dt><i [class]="part.tone"></i>{{ part.label }}</dt>
+          <dd>{{ part.text }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+</div>

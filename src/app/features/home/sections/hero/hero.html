@@ -1,97 +1,60 @@
-<section class="relative isolate overflow-hidden bg-navy-950">
-   <img
-    [src]="content.backgroundImage"
-    [srcset]="content.backgroundImageSet"
-    sizes="100vw"
-    width="1920"
-    height="1280"
-    alt=""
-    fetchpriority="high"
-    decoding="async"
-    class="absolute inset-0 -z-20 size-full object-cover"
-  />
-  <div class="absolute inset-0 -z-10 bg-navy-950/85" aria-hidden="true"></div>
+<section class="band hero">
+  <div>
+    <h1>{{ content.title }}</h1>
+    <p class="urdu" lang="ur" dir="rtl">{{ content.titleUrdu }}</p>
+    <p class="lead">{{ content.description }}</p>
 
-  <div class="container-page grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-2 lg:gap-12 lg:py-24">
-    <!-- Content -->
-    <div>
-      <h1
-        class="animate-fade-up text-4xl font-extrabold leading-tight tracking-tight text-white motion-reduce:animate-none sm:text-5xl lg:text-6xl"
-      >
-        {{ content.titleStart }}
-        <span class="text-gold-500">{{ content.titleHighlight }}</span>
-      </h1>
+    <div class="actions">
+      <a routerLink="/" fragment="demo" class="btn btn-primary">Request a demo</a>
+      <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+        <app-icon name="whatsapp" [size]="20" />
+        WhatsApp us
+      </a>
+    </div>
+  </div>
 
-      <p
-        class="animate-fade-up mt-5 max-w-xl text-base leading-relaxed text-white/85 [animation-delay:150ms] motion-reduce:animate-none sm:text-lg"
-      >
-        {{ content.description }}
-      </p>
-
-      <div
-        class="animate-fade-up mt-8 flex flex-col gap-3 [animation-delay:300ms] motion-reduce:animate-none sm:flex-row"
-      >
-        <a routerLink="/" fragment="request-demo" class="btn btn-primary px-6 py-3">
-          {{ content.primaryCta }}
-        </a>
-        <a
-          routerLink="/"
-          fragment="request-demo"
-          class="btn border border-gold-500 px-6 py-3 text-white hover:bg-gold-500 hover:text-navy-950"
-        >
-          {{ content.secondaryCta }}
-        </a>
-      </div>
+  <div class="stage" [style.--turn]="turn()">
+    <div class="laptop">
+      <img
+        [src]="content.image.src"
+        [srcset]="content.image.srcset"
+        [sizes]="content.image.sizes"
+        [alt]="content.image.alt"
+        width="1560"
+        height="1000"
+        fetchpriority="high"
+        decoding="async"
+      />
     </div>
 
-    <!-- Principal's morning view -->
-    <div
-      class="animate-fade-up mx-auto w-full max-w-md [animation-delay:250ms] motion-reduce:animate-none lg:max-w-none lg:justify-self-end"
-    >
-      <div class="animate-float rounded-2xl bg-white p-5 shadow-2xl motion-reduce:animate-none sm:p-6">
-        <p class="text-sm font-semibold text-navy-950 sm:text-base">{{ content.dashboardTitle }}</p>
-
-        <dl class="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-          @for (stat of content.stats; track stat.label) {
-            <div
-              class="flex flex-col rounded-xl p-3"
-              [class.bg-surface]="!stat.highlight"
-              [class.bg-gold-500/15]="stat.highlight"
-            >
-              <dd class="text-lg font-bold text-navy-950 sm:text-xl">
-                <app-count-up [value]="stat.value" />{{ stat.suffix }}
-              </dd>
-              <dt class="text-[11px] leading-tight text-muted sm:text-xs">{{ stat.label }}</dt>
-            </div>
-          }
-        </dl>
-
-        <p class="mt-5 text-xs text-muted">{{ content.chartCaption }}</p>
-
-        <div class="relative mt-3 h-40 sm:h-52">
-          <!-- Gridlines -->
-          <div class="absolute inset-0 flex flex-col justify-between" aria-hidden="true">
-            <span class="border-t border-gray-100"></span>
-            <span class="border-t border-gray-100"></span>
-            <span class="border-t border-gray-100"></span>
-            <span></span>
+    <app-phone class="hero-phone" aria-hidden="true">
+      <app-phone-header time="8:05" subtitle="Assalam-o-alaikum" title="Mrs. Malik" />
+      <div class="mock-body">
+        <div class="mock-card mock-row">
+          <div>
+            <b>Ayaan Malik</b><br />
+            <small>Class 6-A</small>
           </div>
-
-          <ul class="relative flex h-full items-end gap-2 border-b border-navy-950/30 sm:gap-3" role="list">
-            @for (bar of content.bars; track bar.label; let i = $index; let isLast = $last) {
-              <li
-                class="animate-bar-grow flex-1 origin-bottom rounded-t-md motion-reduce:animate-none"
-                [class.bg-gold-500]="isLast"
-                [class.bg-navy-700]="!isLast"
-                [style.height.%]="bar.value"
-                [style.animation-delay.ms]="500 + i * 100"
-              >
-                <span class="sr-only">{{ bar.label }}: {{ bar.value }}% attendance</span>
-              </li>
-            }
-          </ul>
+          <span class="pill">In school</span>
+        </div>
+        <div class="mock-card">
+          <small>December fee</small>
+          <div class="mock-amount">Rs 6,800</div>
+          <div class="mock-row">
+            <small>Due 28 Dec</small>
+            <span class="pill pill-warning">Pending</span>
+          </div>
+        </div>
+        <div class="mock-button">Pay now</div>
+        <div class="mock-card">
+          <small>Today, 9:20</small><br />
+          <b>Science test, chapter 7</b>
+        </div>
+        <div class="mock-card">
+          <small>Announcement</small><br />
+          <b>Winter break starts 24 Dec</b>
         </div>
       </div>
-    </div>
+    </app-phone>
   </div>
 </section>

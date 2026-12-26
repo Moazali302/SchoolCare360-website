@@ -1,0 +1,29 @@
+.strip {
+  background: var(--color-gold-500);
+  color: var(--color-navy-950);
+  overflow: hidden;
+  padding: 18px 0;
+  font: 700 18px var(--font-display);
+}
+
+.strip div {
+  display: flex;
+  width: max-content;
+  animation: slide 38s linear infinite;
+}
+
+.strip:hover div {
+  animation-play-state: paused;
+}
+
+.strip span {
+  padding: 0 26px;
+  border-right: 2px solid #0a174640;
+  white-space: nowrap;
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}

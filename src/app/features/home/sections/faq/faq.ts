@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SeoService } from '../../../../core/services/seo.service';
 import { FAQ } from '../../../../data/info.data';
+import { AccordionItem } from '../../../../shared/ui/accordion-item/accordion-item';
+import { SectionHeading } from '../../../../shared/ui/section-heading/section-heading';
 
 @Component({
   selector: 'app-faq',
-  imports: [],
+  imports: [AccordionItem, SectionHeading],
   templateUrl: './faq.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
