@@ -1,0 +1,124 @@
+<section class="band" id="modules">
+  <app-section-heading
+    title="Every office register, replaced"
+    lead="All modules share one list of students, classes and staff. Nothing is typed twice."
+  />
+
+  <ul class="cards" role="list" appOnScreen>
+    <li class="wide gold">
+      <h3>Exams and results</h3>
+      <p>Teachers enter marks. Totals, grades and class averages work themselves out.</p>
+      <div class="visual" aria-hidden="true">
+        <div class="sheet gradebook">
+          <div>
+            <span></span>
+            @for (subject of gradebook.subjects; track subject) {
+              <span>{{ subject }}</span>
+            }
+            <span class="text-right">Average</span>
+          </div>
+          @for (row of gradebook.rows; track row.name; let r = $index) {
+            <div>
+              <span>{{ row.name }}</span>
+              @for (score of row.scores; track $index; let c = $index) {
+                <i [style.--delay]="(r * 3 + c) * 0.55 + 's'">{{ score }}</i>
+              }
+              <b>{{ row.average }}%</b>
+            </div>
+          }
+        </div>
+      </div>
+    </li>
+
+    <li class="narrow navy">
+      <h3>Schedules</h3>
+      <p>Build a timetable by class and give each teacher their own view.</p>
+      <div class="visual timetable" aria-hidden="true">
+        @for (day of timetable.days; track day) {
+          <span>{{ day }}</span>
+        }
+        @for (lesson of timetable.lessons; track $index; let i = $index) {
+          <b [class.is-highlight]="lesson === timetable.highlight" [style.--delay]="i * 0.16 + 's'">
+            {{ lesson }}
+          </b>
+        }
+      </div>
+    </li>
+
+    <li>
+      <h3>Students and teachers</h3>
+      <p>Profiles, guardians and documents, found in a few letters.</p>
+      <div class="visual" aria-hidden="true">
+        <div class="sheet people">
+          <p class="search">
+            <app-icon name="search" [size]="18" [strokeWidth]="2.5" />
+            <span>{{ search.query }}</span>
+          </p>
+          @for (student of search.students; track student.label) {
+            <div>
+              {{ student.label }}
+              <b>{{ student.value }}</b>
+            </div>
+          }
+        </div>
+      </div>
+    </li>
+
+    <li>
+      <h3>Complaints</h3>
+      <p>Each one gets a priority and an owner, and stays open until it is resolved.</p>
+      <div class="visual board" aria-hidden="true">
+        <span>New</span>
+        <span>Working</span>
+        <span>Resolved</span>
+        <b>Fee voucher amount</b>
+      </div>
+    </li>
+
+    <li>
+      <h3>Leaves</h3>
+      <p>Staff and students apply online. Approve it and attendance matches.</p>
+      <div class="visual" aria-hidden="true">
+        <div class="sheet leaves">
+          @for (request of leaveRequests; track request; let i = $index) {
+            <div>
+              {{ request }}
+              <i class="toggle" [style.--delay]="i + 's'"></i>
+            </div>
+          }
+        </div>
+      </div>
+    </li>
+
+    <li class="narrow royal">
+      <h3>Announcements</h3>
+      <p>Post now or schedule for later, to everyone or just the people it concerns.</p>
+      <div class="visual" aria-hidden="true">
+        <div class="sheet announcement">
+          <b>Winter break starts 24 Dec</b><br />
+          Classes resume in January.
+        </div>
+        <div class="audience">
+          @for (audience of audiences; track audience; let i = $index) {
+            <b [style.--delay]="i * 1.5 + 's'">{{ audience }}</b>
+          }
+        </div>
+      </div>
+    </li>
+
+    <li class="wide">
+      <h3>WhatsApp and email notices</h3>
+      <p>Fee reminders, absences and results reach families where they already look.</p>
+      <div class="visual feed" aria-hidden="true">
+        <div>
+          @for (notice of notices; track $index) {
+            <div class="notice" [class.is-email]="notice.channel === 'email'">
+              {{ notice.text }}
+              <small>{{ notice.time }}</small>
+            </div>
+          }
+        </div>
+      </div>
+    </li>
+  </ul>
+</section>
