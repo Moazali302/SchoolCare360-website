@@ -1,0 +1,21 @@
+<dialog #dialog aria-labelledby="login-title" (click)="closeOnBackdrop($event)">
+  <div class="top">
+    <div>
+      <h3 id="login-title">Login to portal</h3>
+      <p>Choose how you use TaleemHub.</p>
+    </div>
+    <button type="button" aria-label="Close" (click)="close()">×</button>
+  </div>
+
+  <div class="options">
+    @for (option of options; track option.label) {
+      <a [href]="portalUrl">
+        <span>
+          {{ option.label }}
+          <small>{{ option.description }}</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </a>
+    }
+  </div>
+</dialog>

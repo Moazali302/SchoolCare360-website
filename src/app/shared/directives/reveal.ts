@@ -1,5 +1,7 @@
 import { afterNextRender, DestroyRef, Directive, ElementRef, inject } from '@angular/core';
+import { prefersReducedMotion } from '../utils/motion';
 
+/** Adds `is-revealed` the first time the element scrolls into view, which starts its animations. */
 @Directive({ selector: '[appReveal]' })
 export class Reveal {
   constructor() {
@@ -7,21 +9,19 @@ export class Reveal {
     const destroyRef = inject(DestroyRef);
 
     afterNextRender(() => {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (prefersReducedMotion()) {
         return;
       }
-
-      element.classList.add('translate-y-8', 'opacity-0', 'transition-all', 'duration-700', 'ease-out');
 
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (!entry.isIntersecting) {
             return;
           }
-          element.classList.remove('translate-y-8', 'opacity-0');
+          element.classList.add('is-revealed');
           observer.disconnect();
         },
-        { threshold: 0.15 },
+        { threshold: 0.12 },
       );
 
       observer.observe(element);

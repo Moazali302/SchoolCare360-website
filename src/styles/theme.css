@@ -1,0 +1,41 @@
+/* `static` keeps every token available as a CSS variable for the component stylesheets. */
+@theme static {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-urdu: 'Noto Nastaliq Urdu', serif;
+
+  --color-navy-950: #0a1746;
+  --color-navy-900: #13235f;
+  --color-navy-700: #1e3c8c;
+  --color-gold-100: #fff0c2;
+  --color-gold-400: #fbc62d;
+  --color-gold-500: #f6b900;
+  --color-gold-600: #d99e00;
+  --color-gold-800: #6b5000;
+  --color-surface: #f2f4fb;
+  --color-tint: #dfe6fa;
+  --color-ink: #121d45;
+  --color-muted: #525d80;
+  --color-line: #dde2f0;
+  --color-line-strong: #bcc4db;
+  --color-success: #146c43;
+  --color-danger: #a92a14;
+
+  --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.2, 1.5, 0.4, 1);
+
+  --animate-fade-up: fade-up 0.7s ease-out both;
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(1.5rem);
+    }
+  }
+  @keyframes float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+}
