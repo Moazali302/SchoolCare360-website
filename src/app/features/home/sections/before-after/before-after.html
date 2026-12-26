@@ -1,30 +1,61 @@
-<section class="bg-white py-16 sm:py-24" aria-labelledby="before-after-title">
-  <div class="container-page">
-    <h2 id="before-after-title" class="text-3xl font-bold text-navy-950 sm:text-4xl">
-      {{ content.title }}
-    </h2>
+<section class="band" id="compare">
+  <app-section-heading
+    title="The same job, two ways"
+    lead="Five things every school office does, step by step."
+  />
 
-    <div appReveal class="mt-8 overflow-x-auto">
-      <table class="w-full min-w-[34rem] text-left text-sm sm:text-base">
-        <thead>
-          <tr class="text-navy-950">
-            <th scope="col" class="w-1/5 px-4 py-4 font-bold">{{ content.columns.task }}</th>
-            <th scope="col" class="w-2/5 px-4 py-4 font-bold">{{ content.columns.manual }}</th>
-            <th scope="col" class="w-2/5 bg-gold-500/20 px-4 py-4 font-bold">
-              {{ content.columns.withApp }}
-            </th>
+  <div appReveal>
+    <table class="comparison">
+      <colgroup>
+        <col />
+        <col />
+        <col />
+      </colgroup>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="font-sans text-[15px] font-normal text-muted">The job</span>
+          </th>
+          <th scope="col">
+            Registers and Excel
+            <small>{{ stepLabel(manualTotal) }} for these five jobs</small>
+          </th>
+          <th scope="col" class="with-app">
+            TaleemHub
+            <small>{{ stepLabel(withAppTotal) }} for these five jobs</small>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of rows; track row.job; let r = $index) {
+          <tr [style.--row]="r">
+            <th scope="row">{{ row.job }}</th>
+            <td
+              class="manual"
+              [attr.data-label]="'Registers and Excel, ' + stepLabel(row.manual.length)"
+            >
+              <ng-container
+                [ngTemplateOutlet]="steps"
+                [ngTemplateOutletContext]="{ $implicit: row.manual }"
+              />
+            </td>
+            <td class="with-app" [attr.data-label]="'TaleemHub, ' + stepLabel(row.withApp.length)">
+              <ng-container
+                [ngTemplateOutlet]="steps"
+                [ngTemplateOutletContext]="{ $implicit: row.withApp }"
+              />
+            </td>
           </tr>
-        </thead>
-        <tbody>
-          @for (row of content.rows; track row.task) {
-            <tr class="border-t border-gray-100">
-              <th scope="row" class="px-4 py-4 font-bold text-navy-950">{{ row.task }}</th>
-              <td class="px-4 py-4 text-ink">{{ row.manual }}</td>
-              <td class="px-4 py-4 text-ink">{{ row.withApp }}</td>
-            </tr>
-          }
-        </tbody>
-      </table>
-    </div>
+        }
+      </tbody>
+    </table>
   </div>
 </section>
+
+<ng-template #steps let-items>
+  <ol role="list">
+    @for (item of items; track item; let i = $index) {
+      <li [style.--index]="i">{{ item }}</li>
+    }
+  </ol>
+</ng-template>

@@ -23,13 +23,22 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "inter-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/inter/files",
+                "output": "fonts"
+              },
+              {
+                "glob": "plus-jakarta-sans-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/plus-jakarta-sans/files",
+                "output": "fonts"
               }
             ],
             "styles": [
-             "node_modules/@fontsource-variable/inter/index.css",
-            "node_modules/@fontsource-variable/manrope/index.css",
-             "src/styles.css"
-        ],
+              "node_modules/@fontsource/noto-nastaliq-urdu/arabic-500.css",
+              "src/styles.css"
+            ],
             "server": "src/main.server.ts",
             "outputMode": "static",
             "security": {
@@ -49,7 +58,7 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
+                  "maximumWarning": "6kB",
                   "maximumError": "8kB"
                 }
               ],

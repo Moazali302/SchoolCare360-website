@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taleemhub.com/sitemap.xml
+Sitemap: https://taleem-hub-website.vercel.app/sitemap.xml

@@ -24,14 +24,14 @@ export class ContactUs {
       title: 'Contact TaleemHub | Demo, Pricing and Support',
       description:
         'Call, WhatsApp or email the TaleemHub team about pricing, demos or your school’s setup.',
-      path: '/contact',
+      path: '/contact-us',
     });
 
     seo.setJsonLd('contact-page', {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
       name: 'Contact TaleemHub',
-      url: `${SITE.url}/contact`,
+      url: `${SITE.url}/contact-us`,
       mainEntity: {
         '@type': 'Organization',
         name: SITE.name,

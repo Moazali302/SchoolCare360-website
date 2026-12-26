@@ -1,0 +1,60 @@
+<section class="band" id="list">
+  <app-section-heading
+    title="And the work behind the scenes"
+    lead="The quieter jobs that keep a private school open. Choose an area to look inside."
+  />
+
+  <div class="areas" role="group" aria-label="Office area">
+    @for (area of areas; track area.name; let i = $index) {
+      <button
+        type="button"
+        [attr.aria-pressed]="i === selection.area()"
+        (click)="selection.pickArea(i)"
+      >
+        <app-icon [name]="area.icon" [size]="24" [strokeWidth]="2" />
+        {{ area.name }}
+      </button>
+    }
+  </div>
+
+  <div
+    class="scene"
+    [appAutoplay]="3400"
+    [autoplayStopped]="selection.areaPicked()"
+    (autoplayTick)="showNext()"
+  >
+    <div class="features">
+      @for (feature of features(); track feature.title; let i = $index) {
+        <button type="button" [attr.aria-pressed]="i === featureIndex()" (click)="pickFeature(i)">
+          <b>{{ feature.title }}</b>
+          <span>{{ feature.description }}</span>
+        </button>
+      }
+    </div>
+
+    <div class="stack">
+      @for (feature of features(); track feature.title; let i = $index) {
+        @let depth = depthOf(i);
+        <article
+          class="card"
+          [class.is-front]="depth === 0"
+          [class.is-second]="depth === 1"
+          [class.is-third]="depth === 2"
+          [style.--depth]="depth"
+          [attr.aria-hidden]="depth > 0"
+        >
+          <h3>
+            {{ feature.title }}
+            <span class="pill">{{ feature.status }}</span>
+          </h3>
+          @for (row of feature.rows; track row.label; let n = $index) {
+            <div [style.--index]="n">
+              <span>{{ row.label }}</span>
+              <b>{{ row.value }}</b>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  </div>
+</section>
