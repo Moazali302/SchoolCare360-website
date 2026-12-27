@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { map, tap } from 'rxjs';
 import { SITE } from '../../../core/config/site.config';
 import { SeoService } from '../../../core/services/seo.service';
 import { SERVICES } from '../../../data/services.data';
 import { InView } from '../../../shared/directives/in-view';
+import { RequestDemo } from '../../../shared/directives/request-demo';
 import { ServiceItem } from '../../../shared/models/service.model';
 import { AccordionItem } from '../../../shared/ui/accordion-item/accordion-item';
 import { ServiceGrid } from '../../../shared/ui/service-grid/service-grid';
@@ -14,7 +15,7 @@ const CHART_MAX_HEIGHT_PX = 170;
 
 @Component({
   selector: 'app-service-detail',
-  imports: [RouterLink, InView, AccordionItem, ServiceGrid],
+  imports: [RequestDemo, InView, AccordionItem, ServiceGrid],
   templateUrl: './service-detail.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

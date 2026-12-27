@@ -1,38 +1,79 @@
-<footer class="band bg-navy-950 text-[#c9d2f0]">
-  <div class="grid grid-cols-2 gap-8 min-[761px]:grid-cols-[2fr_1fr_1fr_1fr]">
-    <div class="col-span-full min-[761px]:col-span-1">
-      <app-logo />
-      <p class="mt-3 max-w-[34ch]">
-        School management for the office, the classroom and home. Made in Pakistan.
-      </p>
-      <p class="mt-3.5">
-        <a [href]="'mailto:' + site.email" class="underline hover:text-gold-500">{{
-          site.email
-        }}</a>
-        <br />
-        <a [href]="site.phoneHref" class="underline hover:text-gold-500">{{ site.phoneLocal }}</a>
-      </p>
+<footer class="bg-navy-950 text-[#c9d2f0]">
+  <div class="container-page py-14 sm:py-16">
+    <div
+      class="flex flex-col items-start justify-between gap-6 rounded-3xl bg-linear-to-r from-navy-700 to-navy-900 p-7 sm:p-9 md:flex-row md:items-center"
+    >
+      <div>
+        <h2 class="text-2xl text-white sm:text-3xl">See TaleemHub with your own eyes</h2>
+        <p class="mt-2.5">Book a walk-through, or ask us anything about your school’s setup.</p>
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button appRequestDemo class="btn btn-primary">Request a demo</button>
+        <a routerLink="/contact-us" class="btn btn-ghost">Contact us</a>
+      </div>
     </div>
 
-    @for (group of groups; track group.title) {
-      <nav [attr.aria-label]="group.title">
-        <h3 class="mb-2 text-base text-white">{{ group.title }}</h3>
-        <ul role="list">
-          @for (link of group.links; track link.label) {
+    <div class="mt-12 grid grid-cols-2 gap-8 min-[761px]:grid-cols-[2fr_1fr_1fr_1fr]">
+      <div class="col-span-full min-[761px]:col-span-1">
+        <app-logo />
+        <p class="mt-3 max-w-[34ch]">
+          School management for the office, the classroom and home. Made in Pakistan.
+        </p>
+        <ul class="mt-5 grid justify-items-start gap-1" role="list">
+          @for (contact of contacts; track contact.icon) {
             <li>
               <a
-                [routerLink]="link.path ?? '/'"
-                [fragment]="link.fragment"
-                class="inline-block py-[7px] hover:text-gold-500"
+                [href]="contact.href"
+                class="flex items-center gap-3 py-1.5 break-all hover:text-gold-500"
               >
-                {{ link.label }}
+                <app-icon [name]="contact.icon" [size]="20" />
+                {{ contact.label }}
               </a>
             </li>
           }
         </ul>
-      </nav>
-    }
+        @if (socialPages.length) {
+          <div class="mt-4 flex gap-2.5">
+            @for (page of socialPages; track page.name) {
+              <a
+                [href]="page.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                [attr.aria-label]="page.name"
+                class="grid size-11 place-items-center rounded-full bg-white/10 hover:bg-gold-500 hover:text-navy-950"
+              >
+                <app-icon [name]="page.icon" [size]="20" />
+              </a>
+            }
+          </div>
+        }
+      </div>
+
+      @for (group of groups; track group.title) {
+        <nav [attr.aria-label]="group.title">
+          <h3 class="mb-2 text-base text-white">{{ group.title }}</h3>
+          <ul role="list">
+            @for (link of group.links; track link.label) {
+              <li>
+                <a
+                  [routerLink]="link.path ?? '/'"
+                  [fragment]="link.fragment"
+                  class="inline-block py-[7px] hover:text-gold-500"
+                >
+                  {{ link.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        </nav>
+      }
+    </div>
   </div>
 
-  <p class="mt-11 text-sm">© {{ currentYear }} {{ site.name }}</p>
+  <!-- Right padding keeps the text clear of the floating WhatsApp button. -->
+  <div class="border-t border-white/15">
+    <p class="container-page py-6 pr-20 text-sm">
+      © {{ currentYear }} {{ site.name }}. All rights reserved.
+    </p>
+  </div>
 </footer>
