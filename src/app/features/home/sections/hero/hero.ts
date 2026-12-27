@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SITE } from '../../../../core/config/site.config';
 import { HERO } from '../../../../data/hero.data';
+import { RequestDemo } from '../../../../shared/directives/request-demo';
 import { Icon } from '../../../../shared/ui/icon/icon';
 import { Phone } from '../../../../shared/ui/phone/phone';
 import { PhoneHeader } from '../../../../shared/ui/phone/phone-header';
@@ -12,7 +12,7 @@ const TURN_DISTANCE_PX = 420;
 
 @Component({
   selector: 'app-hero',
-  imports: [RouterLink, Icon, Phone, PhoneHeader],
+  imports: [Icon, Phone, PhoneHeader, RequestDemo],
   templateUrl: './hero.html',
   styleUrl: './hero.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

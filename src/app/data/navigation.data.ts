@@ -130,7 +130,7 @@ export const NAV_MENUS: NavMenu[] = [
     ],
   },
   { label: 'Pricing', fragment: 'pricing' },
-  { label: 'Contact', fragment: 'demo' },
+  { label: 'Contact', path: '/contact-us' },
 ];
 
 export const FOOTER_GROUPS: LinkGroup[] = [
@@ -163,7 +163,7 @@ export const FOOTER_GROUPS: LinkGroup[] = [
       { label: 'Pricing', fragment: 'pricing' },
       { label: 'Reviews', fragment: 'reviews' },
       { label: 'FAQ', fragment: 'faq' },
-      { label: 'Contact us', fragment: 'demo' },
+      { label: 'Contact us', path: '/contact-us' },
     ],
   },
 ];
