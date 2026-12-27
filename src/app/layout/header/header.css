@@ -285,3 +285,15 @@ header {
     gap: 4px;
   }
 }
+
+/* Keeps the login button clear of the logo on the smallest phones. */
+@media (max-width: 359px) {
+  .bar {
+    padding: 0 12px;
+  }
+
+  .bar .login {
+    padding: 0 8px;
+    font-size: 14px;
+  }
+}
