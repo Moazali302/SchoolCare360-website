@@ -27,6 +27,17 @@
     background: #fff;
     font-size: 16px;
     font-weight: 400;
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+
+  /* Replaces the gold page outline with a softer one in the form's own colours. */
+  .field:focus {
+    border-color: var(--color-navy-700);
+    border-radius: 11px;
+    outline: 2px solid transparent; /* shown in Windows high contrast mode */
+    box-shadow: 0 0 0 3px var(--color-tint);
   }
 
   textarea.field {
