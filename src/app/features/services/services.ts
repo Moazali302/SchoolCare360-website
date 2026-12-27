@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
 import { SeoService } from '../../core/services/seo.service';
 import { SERVICES } from '../../data/services.data';
+import { RequestDemo } from '../../shared/directives/request-demo';
 import { ServiceGrid } from '../../shared/ui/service-grid/service-grid';
 
 @Component({
   selector: 'app-services',
-  imports: [RouterLink, ServiceGrid],
+  imports: [RequestDemo, ServiceGrid],
   templateUrl: './services.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

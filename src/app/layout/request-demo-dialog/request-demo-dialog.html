@@ -1,0 +1,19 @@
+<dialog
+  #dialog
+  class="dialog dialog-wide"
+  aria-labelledby="request-demo-title"
+  (click)="closeOnBackdrop($event)"
+  (close)="isOpen.set(false)"
+>
+  <div class="dialog-top">
+    <div>
+      <h3 id="request-demo-title">Request a demo</h3>
+      <p>Tell us about your institute and our team will contact you.</p>
+    </div>
+    <button type="button" aria-label="Close" (click)="close()">×</button>
+  </div>
+
+  @if (isOpen()) {
+    <app-enquiry-form kind="demo" />
+  }
+</dialog>

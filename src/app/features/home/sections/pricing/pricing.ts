@@ -1,14 +1,14 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SITE } from '../../../../core/config/site.config';
 import { SeoService } from '../../../../core/services/seo.service';
 import { PLAN_COMPARISON, PRICING_HEADER, PRICING_PLANS } from '../../../../data/pricing.data';
+import { RequestDemo } from '../../../../shared/directives/request-demo';
 import { SectionHeading } from '../../../../shared/ui/section-heading/section-heading';
 
 @Component({
   selector: 'app-pricing',
-  imports: [DecimalPipe, RouterLink, SectionHeading],
+  imports: [DecimalPipe, RequestDemo, SectionHeading],
   templateUrl: './pricing.html',
   styleUrl: './pricing.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

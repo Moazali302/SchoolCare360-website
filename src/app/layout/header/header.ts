@@ -3,6 +3,7 @@ import { RouterLink } from '@angular/router';
 import { HomeSelectionService } from '../../core/services/home-selection.service';
 import { NAV_MENUS } from '../../data/navigation.data';
 import { NavItem } from '../../shared/models/nav.model';
+import { RequestDemo } from '../../shared/directives/request-demo';
 import { Icon } from '../../shared/ui/icon/icon';
 import { onScrollFrame, prefersReducedMotion } from '../../shared/utils/motion';
 import { LoginDialog } from '../login-dialog/login-dialog';
@@ -10,7 +11,7 @@ import { Logo } from '../logo';
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink, Icon, LoginDialog, Logo],
+  imports: [RouterLink, Icon, LoginDialog, Logo, RequestDemo],
   templateUrl: './header.html',
   styleUrl: './header.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { SITE } from '../../core/config/site.config';
 import { SeoService } from '../../core/services/seo.service';
 import { CALLBACK_CTA, CONTACT_BANNER, CONTACT_CARDS } from '../../data/contact.data';
+import { RequestDemo } from '../../shared/directives/request-demo';
 import { Reveal } from '../../shared/directives/reveal';
+import { EnquiryForm } from '../../shared/ui/enquiry-form/enquiry-form';
 import { PageBanner } from '../../shared/ui/page-banner/page-banner';
 
 @Component({
   selector: 'app-contact-us',
-  imports: [PageBanner, RouterLink, Reveal],
+  imports: [EnquiryForm, PageBanner, RequestDemo, Reveal],
   templateUrl: './contact-us.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })

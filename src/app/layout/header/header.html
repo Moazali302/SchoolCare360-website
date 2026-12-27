@@ -49,7 +49,9 @@
             </div>
           </div>
         } @else {
-          <a routerLink="/" [fragment]="menu.fragment" (click)="follow(menu)">{{ menu.label }}</a>
+          <a [routerLink]="menu.path ?? '/'" [fragment]="menu.fragment" (click)="follow(menu)">
+            {{ menu.label }}
+          </a>
         }
       }
     </nav>
@@ -58,7 +60,7 @@
       <app-icon name="login" [size]="18" [strokeWidth]="2.2" />
       Login to portal
     </button>
-    <a routerLink="/" fragment="demo" class="btn btn-primary">Request a demo</a>
+    <button appRequestDemo class="btn btn-primary" (click)="closeAll()">Request a demo</button>
 
     <button
       type="button"

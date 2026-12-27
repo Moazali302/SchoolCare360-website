@@ -17,14 +17,9 @@
             <li>{{ feature }}</li>
           }
         </ul>
-        <a
-          routerLink="/"
-          fragment="demo"
-          class="btn"
-          [class]="plan.recommended ? 'btn-navy' : 'btn-ghost'"
-        >
+        <button appRequestDemo class="btn" [class]="plan.recommended ? 'btn-navy' : 'btn-ghost'">
           {{ header.cta }}<span class="sr-only"> on the {{ plan.name }} plan</span>
-        </a>
+        </button>
       </div>
     }
   </div>
