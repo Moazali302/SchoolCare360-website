@@ -54,57 +54,5 @@
     <p class="note mt-3" role="status">{{ socialStatus() }}</p>
   </div>
 
-  <form
-    class="form-card on-light"
-    [formGroup]="form"
-    ngNativeValidate
-    (ngSubmit)="prepareMessage()"
-  >
-    <label>
-      Your name
-      <input class="field" formControlName="name" required autocomplete="name" />
-    </label>
-    <label>
-      Email
-      <input class="field" type="email" formControlName="email" required autocomplete="email" />
-    </label>
-    <label>
-      Phone or WhatsApp
-      <input class="field" type="tel" formControlName="phone" required autocomplete="tel" />
-    </label>
-    <label>
-      School name
-      <input class="field" formControlName="school" required autocomplete="organization" />
-    </label>
-    <label class="full">
-      I would like to
-      <select class="field" formControlName="request">
-        @for (request of requests; track request) {
-          <option [value]="request">{{ request }}</option>
-        }
-      </select>
-    </label>
-    <label class="full">
-      Message
-      <textarea class="field" formControlName="message"></textarea>
-    </label>
-
-    <button type="submit" class="btn btn-navy full">Prepare my message</button>
-    <p class="note full" role="status">
-      @if (sendLinks(); as links) {
-        Your message is ready.
-        <a
-          class="font-bold underline"
-          [href]="links.whatsapp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Send on WhatsApp</a
-        >
-        or <a class="font-bold underline" [href]="links.email">send by email</a>.
-      } @else {
-        Next, you choose WhatsApp or email to send it.
-      }
-    </p>
-  </form>
+  <app-enquiry-form kind="contact" />
 </section>

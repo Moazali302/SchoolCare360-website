@@ -1,0 +1,94 @@
+@if (status() === 'sent') {
+  <div class="form-card on-light" role="status">
+    <div class="full">
+      <h3>Thank you, we have received your {{ isDemo() ? 'demo request' : 'message' }}</h3>
+      <p class="lead">Our team will contact you by phone or email.</p>
+      <button type="button" class="btn btn-navy mt-6" (click)="status.set('editing')">
+        Send another
+      </button>
+    </div>
+  </div>
+} @else {
+  <form class="form-card on-light" [formGroup]="form" ngNativeValidate (ngSubmit)="submit()">
+    <label>
+      Your name
+      <input
+        class="field"
+        formControlName="name"
+        required
+        pattern=".*\S.*"
+        maxlength="255"
+        autocomplete="name"
+      />
+    </label>
+    <label>
+      Email
+      <input
+        class="field"
+        type="email"
+        formControlName="email"
+        required
+        maxlength="255"
+        autocomplete="email"
+      />
+    </label>
+    <label>
+      {{ isDemo() ? 'Institute name' : 'Institute name (optional)' }}
+      <input
+        class="field"
+        formControlName="school"
+        [required]="isDemo()"
+        pattern=".*\S.*"
+        maxlength="255"
+        autocomplete="organization"
+      />
+    </label>
+    <label>
+      Phone number
+      <input
+        class="field"
+        type="tel"
+        formControlName="phone"
+        required
+        maxlength="20"
+        autocomplete="tel"
+        placeholder="0300 1234567"
+        [attr.aria-invalid]="phoneError()"
+      />
+      @if (phoneError()) {
+        <span class="text-sm font-normal text-danger" role="alert">
+          Enter a Pakistani number, for example 0300 1234567.
+        </span>
+      }
+    </label>
+    <label class="full">
+      {{ isDemo() ? 'Message or remarks (optional)' : 'Message' }}
+      <textarea
+        class="field"
+        formControlName="message"
+        [required]="!isDemo()"
+        maxlength="1000"
+      ></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-navy full" [disabled]="status() === 'sending'">
+      @if (status() === 'sending') {
+        Sending…
+      } @else {
+        {{ isDemo() ? 'Request a demo' : 'Send message' }}
+      }
+    </button>
+    @if (sendError()) {
+      <p class="full text-sm text-danger" role="alert">
+        {{ sendError() }}
+        <a
+          class="font-bold underline"
+          [href]="whatsappUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          >message us on WhatsApp</a
+        >.
+      </p>
+    }
+  </form>
+}
