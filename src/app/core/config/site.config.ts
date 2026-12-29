@@ -1,8 +1,10 @@
 export const SITE = {
   name: 'SchoolCare360',
-  url: 'https://taleem-hub-website.vercel.app',
+  /** Canonical address. Keep public/robots.txt and public/sitemap.xml on the same domain. */
+  url: 'https://schoolcare360.vercel.app',
   description:
-    'SchoolCare360 is a school management platform for attendance, fees, exams, timetables and parent communication, built for schools in Pakistan.',
+    'SchoolCare360 is a school management system for Pakistan: attendance, fees, exams, timetables and WhatsApp alerts for parents. Try it free for a week.',
+  logo: '/favicon.svg',
   defaultOgImage: '/images/og-default.jpg',
   locale: 'en_PK',
   portalUrl: 'https://taleem-hub-portal.vercel.app/',

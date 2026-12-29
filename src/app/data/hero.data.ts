@@ -1,4 +1,5 @@
 export const HERO = {
+  kicker: 'School management system for Pakistan',
   title: 'Your whole school, open on one screen',
   titleUrdu: 'پورا اسکول، ایک ہی اسکرین پر',
   description:

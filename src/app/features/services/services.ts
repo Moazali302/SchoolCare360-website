@@ -18,9 +18,9 @@ export class Services {
     const seo = inject(SeoService);
 
     seo.update({
-      title: 'School Management Services | SchoolCare360',
+      title: 'School Management System Features | SchoolCare360',
       description:
-        'Eight connected SchoolCare360 services for attendance, fees, exams, timetable, student performance, parent communication, leave and complaints, with one login for every role.',
+        'Explore the SchoolCare360 school management system: attendance, fees, exams, timetable, performance, parent communication, leave and complaints.',
       path: '/services',
     });
 

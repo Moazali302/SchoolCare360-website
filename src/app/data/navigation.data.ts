@@ -135,15 +135,16 @@ export const NAV_MENUS: NavMenu[] = [
 
 export const FOOTER_GROUPS: LinkGroup[] = [
   {
-    title: 'Features',
+    title: 'Services',
     links: [
-      { label: 'Overview', fragment: 'features' },
-      { label: 'Attendance', fragment: 'attendance' },
-      { label: 'Fees', fragment: 'fees' },
-      { label: 'Exams and schedules', fragment: 'modules' },
-      { label: 'Accounts and payroll', fragment: 'list' },
-      { label: 'Assistant', fragment: 'assistant' },
-      { label: 'Print room', fragment: 'print' },
+      { label: 'Attendance', path: '/services/attendance' },
+      { label: 'Fee management', path: '/services/fees' },
+      { label: 'Exams and results', path: '/services/exams' },
+      { label: 'Timetables', path: '/services/timetable' },
+      { label: 'Student performance', path: '/services/performance' },
+      { label: 'Parent communication', path: '/services/communication' },
+      { label: 'Leave requests', path: '/services/leave' },
+      { label: 'Complaints', path: '/services/complaints' },
       { label: 'All services', path: '/services' },
     ],
   },

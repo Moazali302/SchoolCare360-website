@@ -32,6 +32,15 @@
   animation: rise 0.8s var(--ease-soft);
 }
 
+.kicker {
+  display: block;
+  margin-bottom: 14px;
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--color-gold-500);
+}
+
 .urdu {
   text-align: left;
   font: 500 22px/2.3 var(--font-urdu);

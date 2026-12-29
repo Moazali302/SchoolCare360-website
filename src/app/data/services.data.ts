@@ -7,6 +7,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Know who is present, every day.',
     availability: 'All plans',
     summary: 'Paper registers hide problems until the month ends. SchoolCare360 records attendance daily for students and teachers, so absences, late arrivals and patterns are visible while you can still act on them.',
+    seo: {
+      title: 'School Attendance Management System',
+      description:
+        'Record student and teacher attendance online every day. Teachers mark a ready class list, check-ins carry time and location, and monthly reports are compiled.',
+    },
     image: '/images/services/attendance.webp',
     imageAlt: 'Printed attendance sheet with ticked names and a green pen',
     chips: ['Time and location stamped', 'Reports compiled for you'],
@@ -107,6 +112,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'See paid, pending and due fees at a glance.',
     availability: 'Tracking in all plans · reminders in Advanced and Premium',
     summary: 'Fees keep the school running, yet checking them often means searching ledgers. Every student gets a fee record at admission, so your office always knows what is paid, what is outstanding and who needs a reminder.',
+    seo: {
+      title: 'School Fee Management System in Pakistan',
+      description:
+        'School fee management software for Pakistan. See paid, pending and due fees for every student at a glance, and know exactly who needs a reminder.',
+    },
     image: '/images/services/fees.webp',
     imageAlt: 'Person reviewing fee collection growth charts on a laptop',
     chips: ['Fee record from day one', 'Reminders before the due date'],
@@ -211,6 +221,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'From marks entry to the parent’s phone.',
     availability: 'Advanced and Premium',
     summary: 'Result season usually means late nights and copied sheets. SchoolCare360 lets teachers enter marks once, lets you review and finalize them, and then delivers the result to parents without any manual step.',
+    seo: {
+      title: 'School Exam and Result Management System',
+      description:
+        'Teachers enter marks once, the school reviews and finalizes them, and results reach parents. Exam and result management software for schools in Pakistan.',
+    },
     image: '/images/services/exams.webp',
     imageAlt: 'Student raising a hand in a busy classroom',
     chips: ['Teacher to Admin to Parent', 'Results sent automatically'],
@@ -311,6 +326,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'One schedule that everyone can trust.',
     availability: 'All plans',
     summary: 'Timetable confusion wastes the first minutes of every period. You assign which teacher teaches which subject to which class, and the timetable appears automatically for teachers and students.',
+    seo: {
+      title: 'School Timetable Management Software',
+      description:
+        'Assign teachers to subjects and classes, and the school timetable appears automatically for teachers and students. One schedule that everyone can trust.',
+    },
     image: '/images/services/timetable.webp',
     imageAlt: 'Smiling teacher sitting in front of a blackboard',
     chips: ['One schedule for everyone', 'Changes reach every portal'],
@@ -411,6 +431,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Spot who needs help before results suffer.',
     availability: 'Monthly reports in Advanced and Premium',
     summary: 'In a busy school a struggling child is easy to miss. SchoolCare360 reads attendance and exam performance together and places each student in a category that updates as new data arrives.',
+    seo: {
+      title: 'Student Performance Tracking System',
+      description:
+        'See which students need help before results suffer. SchoolCare360 reads attendance and exam performance together and updates each student’s category.',
+    },
     image: '/images/services/performance.webp',
     imageAlt: 'Students writing together at a school desk',
     chips: ['Excelling, On Track, Needs Attention', 'Updates automatically'],
@@ -503,6 +528,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Reach families where they already are.',
     availability: 'WhatsApp in Advanced and Premium',
     summary: 'Email often goes unread and calls do not scale. SchoolCare360 sends fee reminders, vouchers and results on WhatsApp, keeps announcements in the portals and gives complaints one clear inbox.',
+    seo: {
+      title: 'WhatsApp Parent Communication for Schools',
+      description:
+        'Send fee reminders, vouchers and results to parents on WhatsApp, and keep school announcements in the portals. Parent communication for schools in Pakistan.',
+    },
     image: '/images/services/communication.webp',
     imageAlt: 'Father helping his son with homework at a table',
     chips: ['WhatsApp and email', 'One announcements feed'],
@@ -595,6 +625,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Apply, approve and track leave without paperwork.',
     availability: 'All plans',
     summary: 'Leave requests on paper or by phone get lost, and nobody is sure who is absent with permission. With SchoolCare360, leave is requested in the portal, decided by the Admin and kept on record, so attendance and planning stay clear.',
+    seo: {
+      title: 'School Leave Management System',
+      description:
+        'Teachers and students request leave in the portal, the school Admin decides, and every request stays on record. Leave management for schools in Pakistan.',
+    },
     image: '/images/services/leave.webp',
     imageAlt: 'Teacher talking with students at a classroom table',
     chips: ['Request, approve, record', 'Decisions kept on file'],
@@ -695,6 +730,11 @@ export const SERVICES: ServiceItem[] = [
     tagline: 'Every concern heard, tracked and resolved.',
     availability: 'All plans',
     summary: 'Complaints shared in corridors or chat messages are easy to lose. SchoolCare360 gives teachers, students and parents a proper place to raise a concern, and gives you one inbox to review and resolve it. Complaints are sensitive, so they go only to the school Admin, inside your school’s private data.',
+    seo: {
+      title: 'School Complaint Management System',
+      description:
+        'Give teachers, students and parents a proper place to raise a concern, and review and resolve every complaint from one private school Admin inbox.',
+    },
     image: '/images/services/complaints.webp',
     imageAlt: 'School administrator working on a laptop at her desk',
     chips: ['Private to the Admin', 'One organized inbox'],

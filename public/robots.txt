@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://taleem-hub-website.vercel.app/sitemap.xml
+Sitemap: https://schoolcare360.vercel.app/sitemap.xml

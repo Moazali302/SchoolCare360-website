@@ -26,6 +26,8 @@ export interface ServiceItem {
   tagline: string;
   availability: string;
   summary: string;
+  /** Search result title (the brand name is added) and description, kept under about 160 characters. */
+  seo: { title: string; description: string };
   image: string;
   imageAlt: string;
   chips: [string, string];

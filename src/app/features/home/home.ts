@@ -52,24 +52,35 @@ export class Home {
 
   constructor() {
     this.seo.update({
-      title: 'SchoolCare360 | School Management Software for Pakistan',
+      title: 'SchoolCare360 | School Management System in Pakistan',
       description: SITE.description,
       path: '/',
     });
+
+    const organizationId = `${SITE.url}/#organization`;
+    const socialPages = SITE.social.map((page) => page.url).filter(Boolean);
 
     this.seo.setJsonLd('organization', {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'Organization',
+          '@id': organizationId,
           name: SITE.name,
           url: SITE.url,
+          logo: `${SITE.url}${SITE.logo}`,
+          description: SITE.description,
           email: SITE.email,
+          telephone: SITE.phone,
+          areaServed: { '@type': 'Country', name: 'Pakistan' },
+          ...(socialPages.length ? { sameAs: socialPages } : {}),
         },
         {
           '@type': 'WebSite',
           name: SITE.name,
-          url: SITE.url,
+          alternateName: ['School Care 360', 'SchoolCare 360'],
+          url: `${SITE.url}/`,
+          publisher: { '@id': organizationId },
         },
       ],
     });

@@ -1,3 +1,10 @@
+import { PRICING_PLANS } from './pricing.data';
+
+const planPrices = PRICING_PLANS.map(
+  ({ name, price, features }) =>
+    `${name} is Rs ${price.toLocaleString('en-US')} a month (${features[0].toLowerCase()})`,
+).join(', ');
+
 export const DOCS = {
   title: 'Documentation',
   subtitle: 'Choose your role and follow the steps. No technical knowledge needed.',
@@ -64,6 +71,15 @@ export const PARTNER = {
 export const FAQ = {
   title: 'Before you ask the principal',
   items: [
+    {
+      question: 'What is SchoolCare360?',
+      answer:
+        'SchoolCare360 is an online school management system, also called an education management system, built for schools in Pakistan. It keeps attendance, fees, exams, timetables, leave, complaints and parent communication in one place, with logins for school admins, teachers and families.',
+    },
+    {
+      question: 'How much does the school management system cost?',
+      answer: `${planPrices}. Every plan includes a 1-week free trial.`,
+    },
     {
       question: 'Do parents have to install anything?',
       answer:
