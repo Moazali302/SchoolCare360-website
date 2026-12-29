@@ -20,11 +20,6 @@
   animation: rise 0.5s var(--ease-soft);
 }
 
-.card.is-mine {
-  background: var(--color-navy-900);
-  color: #fff;
-}
-
 .card q {
   quotes: none;
   font-size: 18px;
@@ -35,10 +30,6 @@
   color: #a87900;
   font-size: 20px;
   letter-spacing: 3px;
-}
-
-.card.is-mine .rating {
-  color: var(--color-gold-500);
 }
 
 .card small {

@@ -1,62 +1,122 @@
 <section class="band bg-surface" id="reviews">
   <app-section-heading
     title="What schools say"
-    lead="Use SchoolCare360 at your school? Tell others how it went. The cards marked sample show the layout until real reviews arrive."
+    lead="Use SchoolCare360 at your school? Tell others how it went."
   />
 
   <div class="layout">
-    <div #cards class="cards">
-      @if (preview(); as review) {
-        <ng-container
-          [ngTemplateOutlet]="card"
-          [ngTemplateOutletContext]="{ $implicit: review, mine: true }"
-        />
-      }
-      @for (review of samples; track review.author) {
-        <ng-container [ngTemplateOutlet]="card" [ngTemplateOutletContext]="{ $implicit: review }" />
+    <div class="cards">
+      @for (review of reviews; track $index) {
+        <div class="card">
+          <span class="rating" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">
+            {{ starsFor(review.rating) }}
+          </span>
+          <q>{{ review.text }}</q>
+          <small>{{ review.author }}</small>
+        </div>
+      } @empty {
+        <div class="card">
+          <h3>Be the first to share your experience</h3>
+          <p>
+            We only publish reviews from people who use SchoolCare360. We read each one before it
+            appears here.
+          </p>
+        </div>
       }
     </div>
 
-    <form class="form-card on-light" [formGroup]="form" ngNativeValidate (ngSubmit)="showPreview()">
-      <h3 class="full">Write a review</h3>
+    @if (status() === 'sent') {
+      <div class="form-card on-light" role="status">
+        <div class="full">
+          <h3>Thank you for your review</h3>
+          <p class="lead">We will read it and may contact you before publishing it here.</p>
+        </div>
+      </div>
+    } @else {
+      <form class="form-card on-light" [formGroup]="form" ngNativeValidate (ngSubmit)="submit()">
+        <h3 class="full">Write a review</h3>
 
-      <fieldset class="stars full">
-        <legend>Your rating</legend>
-        @for (rating of ratings; track rating) {
-          <input type="radio" formControlName="rating" [id]="'rating-' + rating" [value]="rating" />
-          <label
-            [for]="'rating-' + rating"
-            [attr.aria-label]="rating + (rating === 1 ? ' star' : ' stars')"
-            >★</label
-          >
+        <fieldset class="stars full">
+          <legend>Your rating</legend>
+          @for (rating of ratings; track rating) {
+            <input
+              type="radio"
+              formControlName="rating"
+              name="rating"
+              required
+              [id]="'rating-' + rating"
+              [value]="rating"
+            />
+            <label
+              [for]="'rating-' + rating"
+              [attr.aria-label]="rating + (rating === 1 ? ' star' : ' stars')"
+              >★</label
+            >
+          }
+        </fieldset>
+
+        <label>
+          Your name
+          <input class="field" formControlName="name" required maxlength="60" autocomplete="name" />
+        </label>
+        <label>
+          School and role
+          <input class="field" formControlName="school" required maxlength="80" />
+        </label>
+        <label>
+          Email
+          <input
+            class="field"
+            type="email"
+            formControlName="email"
+            required
+            maxlength="255"
+            autocomplete="email"
+          />
+        </label>
+        <label>
+          Phone number
+          <input
+            class="field"
+            type="tel"
+            formControlName="phone"
+            required
+            maxlength="20"
+            autocomplete="tel"
+            placeholder="0300 1234567"
+            [attr.aria-invalid]="phoneError()"
+          />
+          @if (phoneError()) {
+            <span class="text-sm font-normal text-danger" role="alert">
+              Enter a Pakistani number, for example 0300 1234567.
+            </span>
+          }
+        </label>
+        <label class="full">
+          Your review
+          <textarea class="field" formControlName="text" required maxlength="400"></textarea>
+        </label>
+
+        <button type="submit" class="btn btn-navy full" [disabled]="status() === 'sending'">
+          {{ status() === 'sending' ? 'Sending…' : 'Send my review' }}
+        </button>
+        @if (sendError()) {
+          <p class="full text-sm text-danger" role="alert">
+            {{ sendError() }}
+            <a
+              class="font-bold underline"
+              [href]="whatsappUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              >message us on WhatsApp</a
+            >.
+          </p>
         }
-      </fieldset>
-
-      <label>
-        Your name
-        <input class="field" formControlName="name" required maxlength="60" autocomplete="name" />
-      </label>
-      <label>
-        School and role
-        <input class="field" formControlName="school" required maxlength="80" />
-      </label>
-      <label class="full">
-        Your review
-        <textarea class="field" formControlName="text" required maxlength="400"></textarea>
-      </label>
-
-      <button type="submit" class="btn btn-navy full">Preview my review</button>
-      <p class="note full" role="status">{{ status() }}</p>
-    </form>
+        <p class="note full">
+          If we publish your review, your name, school and role appear with it. Your email and phone
+          number do not.
+        </p>
+      </form>
+    }
   </div>
 </section>
-
-<ng-template #card let-review let-mine="mine">
-  <div class="card" [class.is-mine]="mine">
-    <span class="rating" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">
-      {{ starsFor(review.rating) }}
-    </span>
-    <q>{{ review.text }}</q>
-    <small>{{ review.author }}</small>
-  </div>
-</ng-template>

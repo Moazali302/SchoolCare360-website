@@ -56,15 +56,17 @@
       }
     </nav>
 
-    <button
-      type="button"
+    <a
+      [href]="portalUrl"
+      target="_blank"
+      rel="noopener"
       class="btn btn-ghost login"
-      aria-label="Login to portal"
-      (click)="login.open()"
+      aria-label="Login to portal (opens in a new tab)"
+      (click)="closeAll()"
     >
       <app-icon name="login" [size]="18" [strokeWidth]="2.2" />
       <span>Login<span class="login-more"> to portal</span></span>
-    </button>
+    </a>
     <button appRequestDemo class="btn btn-primary" (click)="closeAll()">Request a demo</button>
 
     <button
@@ -81,5 +83,3 @@
 
   <i class="progress" [style.--progress]="scrollProgress()"></i>
 </header>
-
-<app-login-dialog #login />
