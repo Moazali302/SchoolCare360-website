@@ -6,7 +6,7 @@
 
   <div class="layout">
     <div class="cards">
-      @for (review of reviews; track $index) {
+      @for (review of reviews(); track $index) {
         <div class="card">
           <span class="rating" role="img" [attr.aria-label]="review.rating + ' out of 5 stars'">
             {{ starsFor(review.rating) }}
@@ -16,11 +16,21 @@
         </div>
       } @empty {
         <div class="card">
-          <h3>Be the first to share your experience</h3>
-          <p>
-            We only publish reviews from people who use SchoolCare360. We read each one before it
-            appears here.
-          </p>
+          @switch (loading()) {
+            @case ('waiting') {
+              <p>Loading reviews…</p>
+            }
+            @case ('failed') {
+              <p>Reviews could not be loaded. Please try again later.</p>
+            }
+            @default {
+              <h3>Be the first to share your experience</h3>
+              <p>
+                We only publish reviews from people who use SchoolCare360. We read each one before
+                it appears here.
+              </p>
+            }
+          }
         </div>
       }
     </div>

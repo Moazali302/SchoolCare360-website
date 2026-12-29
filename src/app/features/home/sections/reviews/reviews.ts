@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, afterNextRender, inject, signal } from '@angular/core';
 import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { SITE } from '../../../../core/config/site.config';
-import { EnquiryService } from '../../../../core/services/enquiry.service';
-import { REVIEWS } from '../../../../data/reviews.data';
+import { ReviewService } from '../../../../core/services/review.service';
+import { Review } from '../../../../shared/models/home-sections.model';
 import { SectionHeading } from '../../../../shared/ui/section-heading/section-heading';
 import { toPakistanPhone } from '../../../../shared/utils/phone';
 
@@ -12,7 +12,7 @@ const TOO_MANY_REQUESTS = 429;
 /** Rejects a value made of spaces only. */
 const HAS_TEXT = Validators.pattern(/\S/);
 
-/** Published reviews, and a form whose entries reach the superadmin portal for approval. */
+/** Approved reviews, and a form whose entries wait for approval in the superadmin portal. */
 @Component({
   selector: 'app-reviews',
   imports: [ReactiveFormsModule, SectionHeading],
@@ -21,11 +21,12 @@ const HAS_TEXT = Validators.pattern(/\S/);
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Reviews {
-  private readonly enquiries = inject(EnquiryService);
+  private readonly reviewService = inject(ReviewService);
 
   /** Highest first: the CSS reverses the row so that hovering a star also lights the lower ones. */
   protected readonly ratings = [5, 4, 3, 2, 1];
-  protected readonly reviews = REVIEWS;
+  protected readonly reviews = signal<Review[]>([]);
+  protected readonly loading = signal<'waiting' | 'done' | 'failed'>('waiting');
   protected readonly whatsappUrl = SITE.whatsappUrl;
   protected readonly status = signal<'editing' | 'sending' | 'sent'>('editing');
   protected readonly phoneError = signal(false);
@@ -39,6 +40,19 @@ export class Reviews {
     phone: ['', Validators.required],
     text: ['', [Validators.required, HAS_TEXT]],
   });
+
+  constructor() {
+    // Only in the browser, so that a newly approved review shows without a new build.
+    afterNextRender(() => {
+      this.reviewService.getPublished().subscribe({
+        next: (reviews) => {
+          this.reviews.set(reviews);
+          this.loading.set('done');
+        },
+        error: () => this.loading.set('failed'),
+      });
+    });
+  }
 
   protected submit(): void {
     if (this.status() === 'sending') {
@@ -58,13 +72,14 @@ export class Reviews {
     }
 
     this.status.set('sending');
-    this.enquiries
-      .send('contact', {
+    this.reviewService
+      .send({
         fullName: value.name.trim(),
         schoolName: value.school.trim(),
         email: value.email.trim(),
         phone,
-        message: `Website review, ${value.rating} out of ${MAX_RATING} stars: ${value.text.trim()}`,
+        rating: value.rating,
+        message: value.text.trim(),
       })
       .subscribe({
         next: () => {
@@ -75,7 +90,7 @@ export class Reviews {
           this.status.set('editing');
           this.sendError.set(
             status === TOO_MANY_REQUESTS
-              ? 'You have sent several messages already. Please wait 15 minutes, or'
+              ? 'You have sent several reviews already. Please wait 15 minutes, or'
               : 'Your review could not be sent. Please try again, or',
           );
         },
