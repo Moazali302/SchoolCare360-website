@@ -7,7 +7,7 @@ export const SITE = {
   logo: '/favicon.svg',
   defaultOgImage: '/images/og-default.jpg',
   locale: 'en_PK',
-  portalUrl: 'https://taleem-hub-portal.vercel.app/',
+  portalUrl: 'https://schoolcare-portal.vercel.app/',
   email: 'taleemhub2026@gmail.com',
   phone: '+92 3164044369',
   phoneHref: 'tel:+923164044369',
