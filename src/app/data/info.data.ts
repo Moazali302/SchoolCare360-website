@@ -52,7 +52,7 @@ export const PARTNER = {
   description:
     'Schools change: new classes arrive, staff come and go, and enrollment grows. Your system should grow calmly with you, without a restart every time.',
   points: [
-    { title: 'Start easy.', description: 'See a demo, then try TaleemHub free for a week.' },
+    { title: 'Start easy.', description: 'See a demo, then try SchoolCare360 free for a week.' },
     { title: 'Never feel alone.', description: 'A personal assistant is there for your questions.' },
     { title: 'Grow without disruption.', description: 'Move from Basic to Advanced or Premium as your school grows.' },
     { title: 'Stay informed.', description: 'New features and maintenance notices reach you inside your portal.' },

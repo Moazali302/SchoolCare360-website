@@ -22,16 +22,16 @@ export class ContactUs {
     const seo = inject(SeoService);
 
     seo.update({
-      title: 'Contact TaleemHub | Demo, Pricing and Support',
+      title: 'Contact SchoolCare360 | Demo, Pricing and Support',
       description:
-        'Call, WhatsApp or email the TaleemHub team about pricing, demos or your school’s setup.',
+        'Call, WhatsApp or email the SchoolCare360 team about pricing, demos or your school’s setup.',
       path: '/contact-us',
     });
 
     seo.setJsonLd('contact-page', {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      name: 'Contact TaleemHub',
+      name: 'Contact SchoolCare360',
       url: `${SITE.url}/contact-us`,
       mainEntity: {
         '@type': 'Organization',

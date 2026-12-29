@@ -6,12 +6,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Attendance Management',
     tagline: 'Know who is present, every day.',
     availability: 'All plans',
-    summary: 'Paper registers hide problems until the month ends. TaleemHub records attendance daily for students and teachers, so absences, late arrivals and patterns are visible while you can still act on them.',
+    summary: 'Paper registers hide problems until the month ends. SchoolCare360 records attendance daily for students and teachers, so absences, late arrivals and patterns are visible while you can still act on them.',
     image: '/images/services/attendance.webp',
     imageAlt: 'Printed attendance sheet with ticked names and a green pen',
     chips: ['Time and location stamped', 'Reports compiled for you'],
     overview: [
-      'Attendance is the heartbeat of a school. When it is accurate and timely, everything built on it, from reports to parent conversations, becomes reliable. TaleemHub replaces paper registers with a simple digital routine that fits into the first minutes of every class.',
+      'Attendance is the heartbeat of a school. When it is accurate and timely, everything built on it, from reports to parent conversations, becomes reliable. SchoolCare360 replaces paper registers with a simple digital routine that fits into the first minutes of every class.',
       'Teachers mark students from a ready class list, and their own check-in records the time and live location. You get a trustworthy daily picture of staff and students, and monthly reports without a single manual count.',
     ],
     features: [
@@ -111,7 +111,7 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: 'Person reviewing fee collection growth charts on a laptop',
     chips: ['Fee record from day one', 'Reminders before the due date'],
     overview: [
-      'Fee collection decides whether a school can pay salaries, maintain buildings and plan ahead, yet it is often managed through ledgers and memory. TaleemHub gives every student a fee record from the day of admission and keeps it current through the year.',
+      'Fee collection decides whether a school can pay salaries, maintain buildings and plan ahead, yet it is often managed through ledgers and memory. SchoolCare360 gives every student a fee record from the day of admission and keeps it current through the year.',
       'Your office sees what is paid and what is outstanding in seconds, parents view their own balance and vouchers, and reminders go out before the due date, so follow-up becomes a routine instead of a struggle.',
     ],
     features: [
@@ -210,12 +210,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Exams and Results',
     tagline: 'From marks entry to the parent’s phone.',
     availability: 'Advanced and Premium',
-    summary: 'Result season usually means late nights and copied sheets. TaleemHub lets teachers enter marks once, lets you review and finalize them, and then delivers the result to parents without any manual step.',
+    summary: 'Result season usually means late nights and copied sheets. SchoolCare360 lets teachers enter marks once, lets you review and finalize them, and then delivers the result to parents without any manual step.',
     image: '/images/services/exams.webp',
     imageAlt: 'Student raising a hand in a busy classroom',
     chips: ['Teacher to Admin to Parent', 'Results sent automatically'],
     overview: [
-      'Exams are where a school’s credibility is tested. Late results, copying errors and unclear approval make parents anxious and staff tired. TaleemHub gives results a clear path: teacher, then Admin, then parent.',
+      'Exams are where a school’s credibility is tested. Late results, copying errors and unclear approval make parents anxious and staff tired. SchoolCare360 gives results a clear path: teacher, then Admin, then parent.',
       'Teachers enter marks once and submit them. You review and finalize, and only then are results released to the student portal and sent to parents by email and WhatsApp. Nothing leaves the school unchecked.',
     ],
     features: [
@@ -315,7 +315,7 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: 'Smiling teacher sitting in front of a blackboard',
     chips: ['One schedule for everyone', 'Changes reach every portal'],
     overview: [
-      'A timetable is only useful when everyone is looking at the same one. Printed schedules age quickly, and a single clash can leave a class without a teacher. TaleemHub builds timetables from one master mapping of teachers, subjects and classes.',
+      'A timetable is only useful when everyone is looking at the same one. Printed schedules age quickly, and a single clash can leave a class without a teacher. SchoolCare360 builds timetables from one master mapping of teachers, subjects and classes.',
       'Once you assign who teaches what, each teacher and student sees an accurate, live schedule in their own portal. When something changes, you change it once and everyone is up to date.',
     ],
     features: [
@@ -410,12 +410,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Student Performance',
     tagline: 'Spot who needs help before results suffer.',
     availability: 'Monthly reports in Advanced and Premium',
-    summary: 'In a busy school a struggling child is easy to miss. TaleemHub reads attendance and exam performance together and places each student in a category that updates as new data arrives.',
+    summary: 'In a busy school a struggling child is easy to miss. SchoolCare360 reads attendance and exam performance together and places each student in a category that updates as new data arrives.',
     image: '/images/services/performance.webp',
     imageAlt: 'Students writing together at a school desk',
     chips: ['Excelling, On Track, Needs Attention', 'Updates automatically'],
     overview: [
-      'A struggling student rarely announces it. The signs hide in attendance and in marks, usually in different registers kept by different people. TaleemHub reads both together and gives each student a clear category.',
+      'A struggling student rarely announces it. The signs hide in attendance and in marks, usually in different registers kept by different people. SchoolCare360 reads both together and gives each student a clear category.',
       'Students are grouped as Excelling, On Track or Needs Attention, and the category updates as new data arrives. Each student also gets a compiled monthly report, so teachers and parents can step in early and talk with facts.',
     ],
     features: [
@@ -502,12 +502,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Parent Communication',
     tagline: 'Reach families where they already are.',
     availability: 'WhatsApp in Advanced and Premium',
-    summary: 'Email often goes unread and calls do not scale. TaleemHub sends fee reminders, vouchers and results on WhatsApp, keeps announcements in the portals and gives complaints one clear inbox.',
+    summary: 'Email often goes unread and calls do not scale. SchoolCare360 sends fee reminders, vouchers and results on WhatsApp, keeps announcements in the portals and gives complaints one clear inbox.',
     image: '/images/services/communication.webp',
     imageAlt: 'Father helping his son with homework at a table',
     chips: ['WhatsApp and email', 'One announcements feed'],
     overview: [
-      'Parents want to be informed, and schools want to inform them without spending hours on calls. TaleemHub brings communication into the system itself, so reminders, vouchers and results go out when they should.',
+      'Parents want to be informed, and schools want to inform them without spending hours on calls. SchoolCare360 brings communication into the system itself, so reminders, vouchers and results go out when they should.',
       'Messages reach families on WhatsApp and email, announcements appear inside every portal, and a personal assistant is available to answer your questions about using the platform.',
     ],
     features: [
@@ -525,7 +525,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Personal assistant',
-        description: 'Answers your questions about using TaleemHub.',
+        description: 'Answers your questions about using SchoolCare360.',
       },
     ],
     steps: [
@@ -594,12 +594,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Leave Management',
     tagline: 'Apply, approve and track leave without paperwork.',
     availability: 'All plans',
-    summary: 'Leave requests on paper or by phone get lost, and nobody is sure who is absent with permission. With TaleemHub, leave is requested in the portal, decided by the Admin and kept on record, so attendance and planning stay clear.',
+    summary: 'Leave requests on paper or by phone get lost, and nobody is sure who is absent with permission. With SchoolCare360, leave is requested in the portal, decided by the Admin and kept on record, so attendance and planning stay clear.',
     image: '/images/services/leave.webp',
     imageAlt: 'Teacher talking with students at a classroom table',
     chips: ['Request, approve, record', 'Decisions kept on file'],
     overview: [
-      'Leave requests that travel by phone call or hallway conversation are easy to forget and hard to prove. TaleemHub gives teachers and students a formal, simple way to ask, and gives the Admin one place to decide.',
+      'Leave requests that travel by phone call or hallway conversation are easy to forget and hard to prove. SchoolCare360 gives teachers and students a formal, simple way to ask, and gives the Admin one place to decide.',
       'Every request and its decision stay on record, so approved leave is clearly separate from unexplained absence. Your school keeps a clean history without extra paperwork.',
     ],
     features: [
@@ -694,12 +694,12 @@ export const SERVICES: ServiceItem[] = [
     title: 'Complaint Management',
     tagline: 'Every concern heard, tracked and resolved.',
     availability: 'All plans',
-    summary: 'Complaints shared in corridors or chat messages are easy to lose. TaleemHub gives teachers, students and parents a proper place to raise a concern, and gives you one inbox to review and resolve it. Complaints are sensitive, so they go only to the school Admin, inside your school’s private data.',
+    summary: 'Complaints shared in corridors or chat messages are easy to lose. SchoolCare360 gives teachers, students and parents a proper place to raise a concern, and gives you one inbox to review and resolve it. Complaints are sensitive, so they go only to the school Admin, inside your school’s private data.',
     image: '/images/services/complaints.webp',
     imageAlt: 'School administrator working on a laptop at her desk',
     chips: ['Private to the Admin', 'One organized inbox'],
     overview: [
-      'Every school receives complaints. What matters is whether they are heard, handled and remembered. TaleemHub gives teachers and students a formal place to raise concerns, and routes each one to the School Admin.',
+      'Every school receives complaints. What matters is whether they are heard, handled and remembered. SchoolCare360 gives teachers and students a formal place to raise concerns, and routes each one to the School Admin.',
       'Complaints stay out of chat groups and corridors. They arrive in one organized inbox, inside your school’s separate and protected data, so you can respond calmly and keep a record of how matters were resolved.',
     ],
     features: [

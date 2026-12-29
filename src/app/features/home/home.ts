@@ -52,7 +52,7 @@ export class Home {
 
   constructor() {
     this.seo.update({
-      title: 'TaleemHub | School Management Software for Pakistan',
+      title: 'SchoolCare360 | School Management Software for Pakistan',
       description: SITE.description,
       path: '/',
     });
