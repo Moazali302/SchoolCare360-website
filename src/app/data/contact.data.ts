@@ -10,7 +10,7 @@ const SOCIAL_LINKS: ContactAction[] = []; // e.g. { label: 'Facebook', href: 'ht
 export const CONTACT_BANNER = {
   title: 'Contact Us',
   subtitle:
-    'Questions about TaleemHub, pricing or your school’s setup? Reach the team in whichever way suits you.',
+    'Questions about SchoolCare360, pricing or your school’s setup? Reach the team in whichever way suits you.',
   image: '/images/hero-mobile.webp',
 };
 
@@ -36,7 +36,7 @@ export const CONTACT_CARDS: ContactCard[] = [
         {
           id: 'social',
           title: 'Follow Us',
-          description: 'Follow TaleemHub on our social channels.',
+          description: 'Follow SchoolCare360 on our social channels.',
           actions: SOCIAL_LINKS,
         },
       ]

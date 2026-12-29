@@ -55,7 +55,7 @@ export class ServiceDetail {
     const url = `${SITE.url}${path}`;
 
     this.seo.update({
-      title: `${service.title} for Schools | TaleemHub`,
+      title: `${service.title} for Schools | SchoolCare360`,
       description: service.summary,
       path,
       image: service.image,

@@ -18,16 +18,16 @@ export class Services {
     const seo = inject(SeoService);
 
     seo.update({
-      title: 'School Management Services | TaleemHub',
+      title: 'School Management Services | SchoolCare360',
       description:
-        'Eight connected TaleemHub services for attendance, fees, exams, timetable, student performance, parent communication, leave and complaints, with one login for every role.',
+        'Eight connected SchoolCare360 services for attendance, fees, exams, timetable, student performance, parent communication, leave and complaints, with one login for every role.',
       path: '/services',
     });
 
     seo.setJsonLd('services', {
       '@context': 'https://schema.org',
       '@type': 'ItemList',
-      name: 'TaleemHub services',
+      name: 'SchoolCare360 services',
       itemListElement: SERVICES.map((service, index) => ({
         '@type': 'ListItem',
         position: index + 1,

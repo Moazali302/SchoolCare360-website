@@ -56,9 +56,14 @@
       }
     </nav>
 
-    <button type="button" class="btn btn-ghost login" (click)="login.open()">
+    <button
+      type="button"
+      class="btn btn-ghost login"
+      aria-label="Login to portal"
+      (click)="login.open()"
+    >
       <app-icon name="login" [size]="18" [strokeWidth]="2.2" />
-      Login to portal
+      <span>Login<span class="login-more"> to portal</span></span>
     </button>
     <button appRequestDemo class="btn btn-primary" (click)="closeAll()">Request a demo</button>
 

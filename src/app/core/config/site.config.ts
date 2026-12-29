@@ -1,8 +1,8 @@
 export const SITE = {
-  name: 'TaleemHub',
+  name: 'SchoolCare360',
   url: 'https://taleem-hub-website.vercel.app',
   description:
-    'TaleemHub is a school management platform for attendance, fees, exams, timetables and parent communication, built for schools in Pakistan.',
+    'SchoolCare360 is a school management platform for attendance, fees, exams, timetables and parent communication, built for schools in Pakistan.',
   defaultOgImage: '/images/og-default.jpg',
   locale: 'en_PK',
   portalUrl: 'https://taleem-hub-portal.vercel.app/',

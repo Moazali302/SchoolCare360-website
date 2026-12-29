@@ -21,7 +21,7 @@
             <small>{{ stepLabel(manualTotal) }} for these five jobs</small>
           </th>
           <th scope="col" class="with-app">
-            TaleemHub
+            SchoolCare360
             <small>{{ stepLabel(withAppTotal) }} for these five jobs</small>
           </th>
         </tr>
@@ -39,7 +39,7 @@
                 [ngTemplateOutletContext]="{ $implicit: row.manual }"
               />
             </td>
-            <td class="with-app" [attr.data-label]="'TaleemHub, ' + stepLabel(row.withApp.length)">
+            <td class="with-app" [attr.data-label]="'SchoolCare360, ' + stepLabel(row.withApp.length)">
               <ng-container
                 [ngTemplateOutlet]="steps"
                 [ngTemplateOutletContext]="{ $implicit: row.withApp }"
