@@ -32,7 +32,7 @@ export class Pricing {
         name: plan.name,
         price: plan.price,
         priceCurrency: 'PKR',
-        description: 'Per month, includes a 1-week free trial',
+        description: 'Per month, includes a 15-day free trial',
       })),
     });
   }

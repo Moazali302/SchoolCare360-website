@@ -5,7 +5,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'attendance',
     title: 'Attendance Management',
     tagline: 'Know who is present, every day.',
-    availability: 'All plans',
+    availability: 'Class attendance in all plans · teacher location in Advanced and Premium',
     summary: 'Paper registers hide problems until the month ends. SchoolCare360 records attendance daily for students and teachers, so absences, late arrivals and patterns are visible while you can still act on them.',
     seo: {
       title: 'School Attendance Management System',
@@ -110,7 +110,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'fees',
     title: 'Fee Management',
     tagline: 'See paid, pending and due fees at a glance.',
-    availability: 'Tracking in all plans · reminders in Advanced and Premium',
+    availability: 'Tracking in all plans · parent portal in Advanced and Premium',
     summary: 'Fees keep the school running, yet checking them often means searching ledgers. Every student gets a fee record at admission, so your office always knows what is paid, what is outstanding and who needs a reminder.',
     seo: {
       title: 'School Fee Management System in Pakistan',
@@ -139,7 +139,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         title: 'Due-date reminders',
-        description: 'Monthly reminders to parents (Advanced and Premium).',
+        description: 'Shown to parents in their portal (Advanced and Premium).',
       },
     ],
     steps: [
@@ -211,7 +211,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: 'Do parents get reminders?',
-        answer: 'Yes, on Advanced and Premium plans, ahead of the due date on WhatsApp.',
+        answer: 'Yes, on Advanced and Premium plans, in their portal ahead of the due date.',
       },
     ],
   },
@@ -219,7 +219,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'exams',
     title: 'Exams and Results',
     tagline: 'From marks entry to the parent’s phone.',
-    availability: 'Advanced and Premium',
+    availability: 'All plans',
     summary: 'Result season usually means late nights and copied sheets. SchoolCare360 lets teachers enter marks once, lets you review and finalize them, and then delivers the result to parents without any manual step.',
     seo: {
       title: 'School Exam and Result Management System',
@@ -429,7 +429,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'performance',
     title: 'Student Performance',
     tagline: 'Spot who needs help before results suffer.',
-    availability: 'Monthly reports in Advanced and Premium',
+    availability: 'All plans',
     summary: 'In a busy school a struggling child is easy to miss. SchoolCare360 reads attendance and exam performance together and places each student in a category that updates as new data arrives.',
     seo: {
       title: 'Student Performance Tracking System',
@@ -518,7 +518,7 @@ export const SERVICES: ServiceItem[] = [
       },
       {
         question: 'Are monthly reports automatic?',
-        answer: 'Yes. Each student gets a compiled monthly report on Advanced and Premium plans.',
+        answer: 'Yes. Each student gets a compiled monthly report.',
       },
     ],
   },
@@ -526,7 +526,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'communication',
     title: 'Parent Communication',
     tagline: 'Reach families where they already are.',
-    availability: 'WhatsApp in Advanced and Premium',
+    availability: 'Announcements in all plans · parent portal in Advanced and Premium',
     summary: 'Email often goes unread and calls do not scale. SchoolCare360 sends fee reminders, vouchers and results on WhatsApp, keeps announcements in the portals and gives complaints one clear inbox.',
     seo: {
       title: 'WhatsApp Parent Communication for Schools',
@@ -610,12 +610,12 @@ export const SERVICES: ServiceItem[] = [
     },
     faqs: [
       {
-        question: 'Which plans include WhatsApp?',
-        answer: 'Advanced and Premium plans include WhatsApp notifications.',
+        question: 'Which plans include the parent portal?',
+        answer: 'Advanced and Premium plans include the parent and student portal.',
       },
       {
         question: 'Can parents ask questions?',
-        answer: 'Parents can see fees, attendance and results in their portal. The WhatsApp AI assistant is part of Premium.',
+        answer: 'Parents can see fees, attendance and results in their portal, and send a complaint to the school.',
       },
     ],
   },
@@ -623,7 +623,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'leave',
     title: 'Leave Management',
     tagline: 'Apply, approve and track leave without paperwork.',
-    availability: 'All plans',
+    availability: 'Advanced and Premium',
     summary: 'Leave requests on paper or by phone get lost, and nobody is sure who is absent with permission. With SchoolCare360, leave is requested in the portal, decided by the Admin and kept on record, so attendance and planning stay clear.',
     seo: {
       title: 'School Leave Management System',
@@ -728,7 +728,7 @@ export const SERVICES: ServiceItem[] = [
     slug: 'complaints',
     title: 'Complaint Management',
     tagline: 'Every concern heard, tracked and resolved.',
-    availability: 'All plans',
+    availability: 'Advanced and Premium',
     summary: 'Complaints shared in corridors or chat messages are easy to lose. SchoolCare360 gives teachers, students and parents a proper place to raise a concern, and gives you one inbox to review and resolve it. Complaints are sensitive, so they go only to the school Admin, inside your school’s private data.',
     seo: {
       title: 'School Complaint Management System',

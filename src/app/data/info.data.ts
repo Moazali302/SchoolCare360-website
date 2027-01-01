@@ -59,7 +59,7 @@ export const PARTNER = {
   description:
     'Schools change: new classes arrive, staff come and go, and enrollment grows. Your system should grow calmly with you, without a restart every time.',
   points: [
-    { title: 'Start easy.', description: 'See a demo, then try SchoolCare360 free for a week.' },
+    { title: 'Start easy.', description: 'See a demo, then try SchoolCare360 free for 15 days.' },
     { title: 'Never feel alone.', description: 'A personal assistant is there for your questions.' },
     { title: 'Grow without disruption.', description: 'Move from Basic to Advanced or Premium as your school grows.' },
     { title: 'Stay informed.', description: 'New features and maintenance notices reach you inside your portal.' },
@@ -78,7 +78,7 @@ export const FAQ = {
     },
     {
       question: 'How much does the school management system cost?',
-      answer: `${planPrices}. Every plan includes a 1-week free trial.`,
+      answer: `${planPrices}. Every plan includes a 15-day free trial.`,
     },
     {
       question: 'Do parents have to install anything?',
