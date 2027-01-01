@@ -124,33 +124,22 @@
               <i class="block size-2.5 rounded-full bg-gold-500"></i>
               <i class="block size-2.5 rounded-full bg-navy-700"></i>
               <i class="block size-2.5 rounded-full bg-line-strong"></i>
-              <b class="ml-2 text-[.85rem] font-semibold text-[#55617f]">{{ s.chart.title }} · sample data</b>
+              <b class="ml-2 text-[.85rem] font-semibold text-[#55617f]">SchoolCare360 portal · sample school</b>
             </div>
 
-            <div appInView #view="inView" class="p-5">
-              <div
-                class="flex h-[230px] items-end gap-2.5 border-b-2 border-navy-700 bg-[repeating-linear-gradient(to_top,var(--color-line)_0_1px,transparent_1px_46px)] sm:gap-3.5"
-                role="img"
-                [attr.aria-label]="chartLabel()"
-              >
-                @for (bar of bars(); track bar.label; let i = $index) {
-                  <div class="flex flex-1 flex-col items-center justify-end">
-                    <small class="text-xs font-semibold text-navy-950">{{ bar.value }}{{ s.chart.unit }}</small>
-                    <div
-                      class="w-full origin-bottom rounded-t-md bg-navy-700 transition-transform duration-1000 ease-out"
-                      [class.scale-y-0]="view.hidden()"
-                      [style.height.px]="bar.height"
-                      [style.transition-delay.ms]="i * 100"
-                    ></div>
-                  </div>
-                }
-              </div>
-              <div class="flex gap-2.5 pt-2 sm:gap-3.5" aria-hidden="true">
-                @for (bar of bars(); track bar.label) {
-                  <small class="flex-1 text-center text-xs text-muted">{{ bar.label }}</small>
-                }
-              </div>
-            </div>
+            <img
+              appInView
+              #view="inView"
+              [src]="'/images/screens/' + s.slug + '.webp'"
+              [alt]="s.screenAlt"
+              width="1280"
+              height="800"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full transition duration-700 ease-out"
+              [class.translate-y-6]="view.hidden()"
+              [class.opacity-0]="view.hidden()"
+            />
           </div>
         </app-accordion-item>
 

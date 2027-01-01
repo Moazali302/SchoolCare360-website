@@ -9,18 +9,19 @@ export const PRINTED_PAPERS: PrintedPaper[] = [
     rows: [
       { label: 'Class', value: '6-A' },
       { label: 'Month', value: 'Dec' },
-      { label: 'Due', value: '28 Dec' },
+      { label: 'Due', value: '10 Dec' },
       { label: 'Total', value: '6,800' },
     ],
   },
   {
-    title: 'Student ID',
+    title: 'Admit card',
     offset: '58%',
     tilt: '9deg',
-    portrait: true,
     rows: [
       { label: 'Name', value: 'Zoya' },
       { label: 'Class', value: '5-B' },
+      { label: 'Room', value: 'Main Hall' },
+      { label: 'Seat', value: '14' },
     ],
   },
   {
@@ -32,7 +33,7 @@ export const PRINTED_PAPERS: PrintedPaper[] = [
       { label: 'Urdu', value: '78' },
       { label: 'Math', value: '91' },
       { label: 'Science', value: '87' },
-      { label: 'Average', value: '85%' },
+      { label: 'Percentage', value: '85%' },
     ],
   },
 ];

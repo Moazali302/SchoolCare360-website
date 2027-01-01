@@ -31,6 +31,27 @@
     <loc>https://schoolcare360.vercel.app/services/complaints</loc>
   </url>
   <url>
+    <loc>https://schoolcare360.vercel.app/services/admissions</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/families</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/substitutions</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/exam-seating</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/certificates</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/board-registration</loc>
+  </url>
+  <url>
+    <loc>https://schoolcare360.vercel.app/services/analytics</loc>
+  </url>
+  <url>
     <loc>https://schoolcare360.vercel.app/contact-us</loc>
   </url>
 </urlset>

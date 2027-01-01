@@ -13,6 +13,7 @@ import { ServiceGrid } from '../../shared/ui/service-grid/service-grid';
 })
 export class Services {
   protected readonly heroImage = '/images/services/exams.webp';
+  protected readonly serviceCount = SERVICES.length;
 
   constructor() {
     const seo = inject(SeoService);
@@ -20,7 +21,7 @@ export class Services {
     seo.update({
       title: 'School Management System Features | SchoolCare360',
       description:
-        'Explore the SchoolCare360 school management system: attendance, fees, exams, timetable, performance, parent communication, leave and complaints.',
+        'Explore the SchoolCare360 school management system: admissions, attendance, fees, exams, timetables, parent portal, leaves, complaints and more.',
       path: '/services',
     });
 

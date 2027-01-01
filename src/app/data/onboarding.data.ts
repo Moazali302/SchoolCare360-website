@@ -1,20 +1,20 @@
 import { StepItem } from '../shared/models/home-content.model';
 
-export const GET_STARTED_TITLE = 'From registers to running';
+export const GET_STARTED_TITLE = 'How your school gets started';
 
 export const GET_STARTED_STEPS: StepItem[] = [
   {
-    title: 'Hand over your lists',
-    description: 'Give us your student, staff and fee lists in whatever sheet you keep them now.',
+    title: 'See it first',
+    description: 'Request a demo and we walk you through the admin, teacher and parent portals.',
   },
   {
-    title: 'We set up your school',
+    title: 'We open your school',
     description:
-      'Classes, sections, fee heads and logins go in, and you check them before anyone else signs in.',
+      'Your admin login arrives by email. Add classes, fees, teachers and students, and each of them gets their own login.',
   },
   {
-    title: 'Your staff practise',
+    title: 'Run it for 15 days',
     description:
-      'A short session for the office and teachers, using your own classes. Then invite parents.',
+      'Every feature is open during the free trial. Choose Basic, Advanced or Premium when it ends.',
   },
 ];

@@ -184,22 +184,6 @@
   }
 }
 
-.promotion {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5em;
-  font: 800 2.6em var(--font-display);
-}
-
-.promotion span:first-child {
-  opacity: 0.45;
-}
-
-.screen.is-active .promotion span:last-child {
-  animation: pop 0.7s 0.7s var(--ease-pop) backwards;
-}
-
 .chapters {
   position: relative;
   padding-left: 34px;

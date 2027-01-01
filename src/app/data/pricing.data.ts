@@ -2,7 +2,7 @@ import { PlanComparisonRow, PricingPlan } from '../shared/models/home-content.mo
 
 export const PRICING_HEADER = {
   title: 'Simple monthly plans',
-  subtitle: 'Every plan includes a 15-day free trial and a personal assistant for your queries.',
+  subtitle: 'Every school starts with a 15-day free trial in which all features are open.',
   cta: 'Start free trial',
 };
 

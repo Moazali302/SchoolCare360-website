@@ -10,11 +10,6 @@ export interface ServiceBenefit {
   description: string;
 }
 
-export interface ServiceChartBar {
-  label: string;
-  value: number;
-}
-
 export interface ServiceFaq {
   question: string;
   answer: string;
@@ -35,6 +30,7 @@ export interface ServiceItem {
   features: ServiceFeature[];
   steps: StepItem[];
   benefits: ServiceBenefit[];
-  chart: { title: string; unit: string; bars: ServiceChartBar[] };
+  /** Describes the portal screen saved as /images/screens/<slug>.webp. */
+  screenAlt: string;
   faqs: ServiceFaq[];
 }
