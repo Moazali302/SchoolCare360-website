@@ -8,7 +8,7 @@ import { FeeChart } from './fee-chart/fee-chart';
 
 type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
-/** Paying the sample voucher stamps it, walks through the steps and updates the chart. */
+/** Recording a payment stamps the sample voucher, walks through the steps and updates the chart. */
 @Component({
   selector: 'app-fee-overview',
   imports: [FeeChart, Reveal, SectionHeading],
@@ -30,8 +30,8 @@ export class FeeOverview {
   protected readonly status = computed(() => {
     const method = this.paidWith();
     return method
-      ? `Paid by ${method.paidBy}. The receipt is in the family’s account.`
-      : 'Voucher is unpaid.';
+      ? `Received ${method.paidBy}. The family sees the voucher as paid.`
+      : 'The voucher is unpaid.';
   });
 
   /** Choosing the same method again takes the payment back. */

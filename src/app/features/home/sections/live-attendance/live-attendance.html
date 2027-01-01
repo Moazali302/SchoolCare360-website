@@ -1,7 +1,7 @@
 <section class="band band-dark attendance" id="attendance">
   <app-section-heading
-    title="One tap in class. The office and home both know."
-    lead="Watch a register being marked, or take over and tap P or A yourself."
+    title="One register. The office and the family both know."
+    lead="Tap P or A to follow a mark. In the portal the teacher submits the whole register once, and the family of an absent student is notified."
   />
 
   <div
@@ -53,7 +53,7 @@
     <div class="office">
       <div class="office-head">
         <h3>School office</h3>
-        <span class="live-badge">Live</span>
+        <span class="live-badge">Today</span>
       </div>
 
       <div class="gauge">
@@ -105,33 +105,32 @@
         <app-phone-header time="8:06" subtitle="Crescent Model School" [title]="phone().owner" />
         <div class="chat" aria-live="polite">
           <div class="chat-day">Yesterday</div>
-          @for (message of earlierMessages; track message.text) {
+          @for (notice of earlierNotices; track notice.text) {
             <div class="chat-message is-old">
-              {{ message.text }}
-              <small>{{ message.time }}</small>
+              {{ notice.text }}
+              <small>{{ notice.time }}</small>
             </div>
           }
           <div class="chat-day">Today</div>
-          @for (message of phone().messages; track phone().owner + message + $index) {
+          @if (!phone().loading) {
             <div class="chat-message">
-              {{ message }}
+              {{ phone().notice }}
               <small>8:06 am</small>
             </div>
-          }
-          @if (phone().typing) {
+          } @else {
             <div class="chat-message is-typing"><i></i><i></i><i></i></div>
           }
         </div>
       </app-phone>
-      <figcaption>Family’s phone</figcaption>
+      <figcaption>Notifications in the family’s portal</figcaption>
     </figure>
   </div>
 
   <div class="footer-row">
     <button type="button" class="btn btn-primary" (click)="replay()">Play the demo</button>
     <p class="note max-w-[62ch]">
-      Teachers’ own check-in uses GPS, so it only works on campus. Names and figures on this page
-      are samples.
+      Teachers check in with their location. From outside the campus they give a reason, and the
+      admin accepts or rejects it. Names and figures on this page are samples.
     </p>
   </div>
 </section>

@@ -385,7 +385,7 @@
   flex: none;
 }
 
-.feed .notice.is-email::before {
+.feed .notice.is-highlight::before {
   background: var(--color-gold-500);
 }
 

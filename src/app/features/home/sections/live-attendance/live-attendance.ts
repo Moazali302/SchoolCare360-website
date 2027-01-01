@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import {
   CLASS_SIZE,
   DEMO_MARKS,
-  EARLIER_MESSAGES,
+  EARLIER_NOTICES,
   FIRST_ABSENT_INDEX,
   SAMPLE_STUDENTS,
 } from '../../../../data/live-attendance.data';
@@ -15,29 +15,25 @@ import { injectTimeline } from '../../../../shared/utils/motion';
 interface Student {
   name: string;
   absent: boolean;
-  messages: string[];
 }
 
 interface FamilyPhone {
   owner: string;
-  messages: string[];
-  typing: boolean;
+  notice: string;
+  loading: boolean;
 }
 
 const RING_LENGTH = 326.7;
 
-function describeMark({ name, absent }: Student): string {
-  return absent
-    ? `${name} was marked absent this morning. Please reply if this is a mistake.`
-    : `Correction: ${name} is now marked present.`;
+function openPhone({ name }: Student, loading: boolean): FamilyPhone {
+  return {
+    owner: `${name.split(' ')[0]}’s family`,
+    notice: `${name} was marked absent in Mathematics at 08:00.`,
+    loading,
+  };
 }
 
-function openPhone({ name, messages }: Student, typing: boolean): FamilyPhone {
-  const received = typing ? messages.slice(0, -1) : messages;
-  return { owner: `${name.split(' ')[0]}’s family`, messages: received.slice(-2), typing };
-}
-
-/** A mark travels from the teacher's register to the office, then to the family's phone. */
+/** A mark travels from the teacher's register to the office, and an absence on to the family. */
 @Component({
   selector: 'app-live-attendance',
   imports: [Autoplay, Phone, PhoneHeader, SectionHeading],
@@ -51,13 +47,10 @@ export class LiveAttendance {
 
   protected readonly classSize = CLASS_SIZE;
   protected readonly ringLength = RING_LENGTH;
-  protected readonly earlierMessages = EARLIER_MESSAGES;
+  protected readonly earlierNotices = EARLIER_NOTICES;
 
   protected readonly students = signal<Student[]>(
-    SAMPLE_STUDENTS.map((name, index) => {
-      const student: Student = { name, absent: index === FIRST_ABSENT_INDEX, messages: [] };
-      return student.absent ? { ...student, messages: [describeMark(student)] } : student;
-    }),
+    SAMPLE_STUDENTS.map((name, index) => ({ name, absent: index === FIRST_ABSENT_INDEX })),
   );
   protected readonly lastMark = signal<{ index: number; absent: boolean } | null>(null);
   protected readonly takenOver = signal(false);
@@ -104,7 +97,6 @@ export class LiveAttendance {
     }
 
     const marked: Student = { ...current, absent };
-    marked.messages = [...current.messages, describeMark(marked)];
 
     this.timeline.clear();
     this.students.update((students) => students.map((s, i) => (i === index ? marked : s)));
@@ -115,8 +107,15 @@ export class LiveAttendance {
     this.timeline.after(600, () => {
       this.officeStudents.set(this.students());
       this.visibleLog.set(this.log());
-      this.sentToFamily.update((count) => count + 1);
+      if (absent) {
+        this.sentToFamily.update((count) => count + 1);
+      }
     });
+    if (!absent) {
+      // A notice that was still on its way is shown as it is.
+      this.phone.update((phone) => ({ ...phone, loading: false }));
+      return;
+    }
     this.timeline.after(1200, () => this.phone.set(openPhone(marked, true)));
     this.timeline.after(2100, () => this.phone.set(openPhone(marked, false)));
   }

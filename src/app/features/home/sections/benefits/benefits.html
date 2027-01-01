@@ -1,0 +1,16 @@
+<section class="band bg-surface" id="benefits">
+  <app-section-heading
+    title="What your school gains"
+    lead="The same work with fewer registers, fewer phone calls and a clear answer when somebody asks."
+  />
+
+  <ul class="benefits" role="list" appReveal>
+    @for (benefit of benefits; track benefit.title; let i = $index) {
+      <li [style.--index]="i">
+        <span class="icon-tile"><app-icon [name]="benefit.icon" /></span>
+        <h3>{{ benefit.title }}</h3>
+        <p>{{ benefit.description }}</p>
+      </li>
+    }
+  </ul>
+</section>
