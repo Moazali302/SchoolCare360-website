@@ -4,26 +4,26 @@ export const JOB_COMPARISONS: JobComparison[] = [
   {
     job: 'A child is absent',
     manual: ['Mark the register', 'Carry it to the office', 'Look up the number', 'Call home'],
-    withApp: ['Mark the class', 'Family is notified'],
+    withApp: ['Submit the register', 'Family is notified'],
   },
   {
-    job: 'Three siblings, one fee',
-    manual: ['Find three cards', 'Add them up', 'Work out the discount', 'Write three receipts'],
-    withApp: ['Open the family', 'Take one payment'],
+    job: 'Fee vouchers for the month',
+    manual: ['Open the fee register', 'Add dues and fines', 'Write each voucher', 'Send them home'],
+    withApp: ['Generate vouchers', 'Families open them'],
   },
   {
-    job: 'Who has not paid?',
-    manual: ['Open the fee register', 'Check page by page', 'Write out a list'],
-    withApp: ['Open the dues list'],
+    job: 'Three children, one payment',
+    manual: ['Find three cards', 'Add them up', 'Write three receipts'],
+    withApp: ['Open the family', 'Record one payment'],
+  },
+  {
+    job: 'A teacher is on leave',
+    manual: ['Check the timetable', 'Ask who is free', 'Send someone to each class'],
+    withApp: ['Approve the leave'],
   },
   {
     job: 'Making result cards',
     manual: ['Collect mark sheets', 'Copy into Excel', 'Total and check', 'Type each card'],
-    withApp: ['Teachers enter marks', 'Print the class'],
-  },
-  {
-    job: 'The owner is travelling',
-    manual: ['Call the office', 'Wait for the figures'],
-    withApp: ['Open the dashboard'],
+    withApp: ['Approve the marks', 'Print the class'],
   },
 ];

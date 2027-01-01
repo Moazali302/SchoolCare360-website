@@ -3,7 +3,7 @@ export const SITE = {
   /** Canonical address. Keep public/robots.txt and public/sitemap.xml on the same domain. */
   url: 'https://schoolcare360.vercel.app',
   description:
-    'SchoolCare360 is a school management system for Pakistan: attendance, fees, exams, timetables and WhatsApp alerts for parents. Try it free for 15 days.',
+    'SchoolCare360 is a school management system for Pakistan: admissions, attendance, fees, exams, timetables and a portal for parents. Try it free for 15 days.',
   logo: '/favicon.svg',
   defaultOgImage: '/images/og-default.jpg',
   locale: 'en_PK',

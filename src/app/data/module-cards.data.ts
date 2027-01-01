@@ -35,12 +35,13 @@ export const SEARCH_RESULTS = {
 
 export const LEAVE_REQUESTS = ['Ms. Rabia, 2 days', 'Hamza Sheikh, 1 day', 'Mr. Kamran, 1 day'];
 
-export const AUDIENCES = ['Parents', 'Students', 'Teachers', 'Office'];
+export const AUDIENCES = ['Everyone', 'Parents', 'Students', 'Teachers'];
 
-export const NOTICES: { text: string; time: string; channel: 'whatsapp' | 'email' }[] = [
-  { text: 'Hamza was marked absent today', time: '8:06 am', channel: 'whatsapp' },
-  { text: 'December voucher is ready', time: '9:00 am', channel: 'email' },
-  { text: 'Fee received, Rs 6,800', time: '11:32 am', channel: 'whatsapp' },
-  { text: 'Mid-term result card attached', time: '2:10 pm', channel: 'email' },
-  { text: 'Parent meeting on 20 Dec', time: '4:00 pm', channel: 'whatsapp' },
+export const NOTICES: { text: string; time: string; highlight?: boolean }[] = [
+  { text: 'Absent on 14 December', time: '8:06 am', highlight: true },
+  { text: 'Fee voucher for December 2026', time: '9:00 am' },
+  { text: 'Fee payment received, Rs 6,800', time: '11:32 am' },
+  { text: 'Mid-term results are out', time: '2:10 pm' },
+  { text: 'Fee for December is due in 3 days', time: '9:00 am', highlight: true },
+  { text: 'You take 7-B for a colleague today', time: '6:30 am' },
 ];

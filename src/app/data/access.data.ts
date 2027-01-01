@@ -2,22 +2,22 @@ import { AccessRow } from '../shared/models/home-sections.model';
 
 /** Levels follow the order of ACCESS_ROLES. */
 export const ACCESS_ROWS: AccessRow[] = [
-  { area: 'Attendance', levels: ['Full', 'Own', 'Own', 'Own'] },
-  { area: 'Fees', levels: ['Full', 'None', 'Own', 'Own'] },
-  { area: 'Results', levels: ['Full', 'Own', 'Own', 'Own'] },
-  { area: 'Schedules', levels: ['Full', 'View', 'View', 'View'] },
-  { area: 'Complaints', levels: ['Full', 'Own', 'Own', 'Own'] },
-  { area: 'Staff records', levels: ['Full', 'Own', 'None', 'None'] },
-  { area: 'Settings', levels: ['Full', 'None', 'None', 'None'] },
+  { area: 'Student records', levels: ['Full', 'Own', 'Own'] },
+  { area: 'Attendance', levels: ['Full', 'Own', 'Own'] },
+  { area: 'Fees', levels: ['Full', 'None', 'Own'] },
+  { area: 'Exams and results', levels: ['Full', 'Own', 'Own'] },
+  { area: 'Timetable', levels: ['Full', 'Own', 'Own'] },
+  { area: 'Leaves and complaints', levels: ['Full', 'Own', 'Own'] },
+  { area: 'School settings', levels: ['Full', 'None', 'None'] },
 ];
 
-export const ACCESS_ROLES = ['Admin', 'Teacher', 'Parent', 'Student'];
+export const ACCESS_ROLES = ['Admin', 'Teacher', 'Parent or student'];
 
 export const SAFETY_POINTS = [
   {
-    title: 'One-time codes',
+    title: 'A code at every sign-in',
     description:
-      'Sign-in can be confirmed with a code sent to the user, so a shared password is not enough.',
+      'Signing in takes the password and a one-time code sent by email, so a shared password alone is not enough.',
   },
   {
     title: 'Schools stay separate',
@@ -25,8 +25,8 @@ export const SAFETY_POINTS = [
       'Every school works in its own space. Staff at one can never open another’s records.',
   },
   {
-    title: 'Logins you can end',
+    title: 'Other devices signed out',
     description:
-      'When someone leaves, the admin switches off their account and their access stops.',
+      'Changing a password ends the sessions on every other device that was still signed in.',
   },
 ];

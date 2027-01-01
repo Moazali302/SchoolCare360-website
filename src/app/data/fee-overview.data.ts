@@ -17,20 +17,22 @@ export const SAMPLE_VOUCHER = {
   lines: [
     { label: 'Tuition', amount: 6500 },
     { label: 'Exam fee', amount: 800 },
-    { label: 'Sibling discount', amount: -500 },
+    { label: 'Monthly discount', amount: -500 },
   ],
   total: 6800,
 };
 
+/** How the family paid, as the office records it. */
 export const PAYMENT_METHODS = [
-  { name: 'JazzCash', paidBy: 'JazzCash' },
-  { name: 'EasyPaisa', paidBy: 'EasyPaisa' },
-  { name: 'Cash at counter', paidBy: 'cash at the counter' },
+  { name: 'Cash', paidBy: 'in cash' },
+  { name: 'Bank transfer', paidBy: 'by bank transfer' },
+  { name: 'JazzCash', paidBy: 'by JazzCash' },
+  { name: 'EasyPaisa', paidBy: 'by EasyPaisa' },
 ];
 
 export const PAYMENT_STEPS = [
   'Voucher issued',
   'Payment recorded',
-  'Receipt sent',
-  'Office graph updated',
+  'Family notified',
+  'Analytics updated',
 ];

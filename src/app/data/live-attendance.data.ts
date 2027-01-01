@@ -22,7 +22,7 @@ export const DEMO_MARKS = [
   { index: 4, absent: false },
 ];
 
-export const EARLIER_MESSAGES = [
-  { text: 'Homework: Mathematics, exercise 4.2.', time: '2:15 pm' },
-  { text: 'Parent meeting is on 20 December at 10 am.', time: '4:00 pm' },
+export const EARLIER_NOTICES = [
+  { text: 'Fee voucher for December 2026. Rs 6,800, due by 10 December.', time: '9:00 am' },
+  { text: 'New announcement: Parent meeting on 20 December.', time: '4:00 pm' },
 ];

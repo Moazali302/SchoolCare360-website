@@ -6,9 +6,9 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     short: 'Apr',
     title: 'A new session opens',
     tasks: [
-      { task: 'Approve admissions', owner: 'Office' },
+      { task: 'Turn inquiries into admissions', owner: 'Office' },
       { task: 'Set classes and fees', owner: 'Admin' },
-      { task: 'Hand out ID cards', owner: 'Class teachers' },
+      { task: 'Send portal logins', owner: 'Office' },
     ],
   },
   {
@@ -16,8 +16,8 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     title: 'Routines settle in',
     tasks: [
       { task: 'Publish timetables', owner: 'Admin' },
-      { task: 'Issue the first vouchers', owner: 'Accounts' },
-      { task: 'Invite parents to the portal', owner: 'Office' },
+      { task: 'Issue the first vouchers', owner: 'Office' },
+      { task: 'Group brothers and sisters', owner: 'Office' },
     ],
   },
   {
@@ -25,15 +25,15 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     title: 'Summer break begins',
     tasks: [
       { task: 'Announce the holidays', owner: 'Principal' },
-      { task: 'Send vouchers ahead of time', owner: 'Accounts' },
-      { task: 'Post holiday homework', owner: 'Teachers' },
+      { task: 'Issue vouchers ahead of time', owner: 'Office' },
+      { task: 'Add remarks for families', owner: 'Teachers' },
     ],
   },
   {
     short: 'Jul',
     title: 'The office catches up',
     tasks: [
-      { task: 'Follow up unpaid dues', owner: 'Accounts' },
+      { task: 'Follow up unpaid dues', owner: 'Office' },
       { task: 'Update staff records', owner: 'Admin' },
       { task: 'Plan the next term', owner: 'Principal' },
     ],
@@ -44,7 +44,7 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     tasks: [
       { task: 'Restart daily attendance', owner: 'Teachers' },
       { task: 'Admit late joiners', owner: 'Office' },
-      { task: 'Share the term calendar', owner: 'Admin' },
+      { task: 'Update the timetable', owner: 'Admin' },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     title: 'First tests',
     tasks: [
       { task: 'Enter test marks', owner: 'Teachers' },
-      { task: 'Message parents of weak subjects', owner: 'Teachers' },
+      { task: 'See who needs attention', owner: 'Teachers' },
       { task: 'Hold parent meetings', owner: 'Principal' },
     ],
   },
@@ -60,8 +60,8 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     short: 'Oct',
     title: 'Mid-term',
     tasks: [
-      { task: 'Publish the exam schedule', owner: 'Admin' },
-      { task: 'Print roll slips', owner: 'Office' },
+      { task: 'Publish the date sheet', owner: 'Admin' },
+      { task: 'Print admit cards', owner: 'Office' },
       { task: 'Enter marks', owner: 'Teachers' },
     ],
   },
@@ -69,8 +69,8 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     short: 'Nov',
     title: 'Results go home',
     tasks: [
-      { task: 'Publish result cards', owner: 'Principal' },
-      { task: 'Print a class set', owner: 'Office' },
+      { task: 'Approve and publish results', owner: 'Principal' },
+      { task: 'Print result cards', owner: 'Office' },
       { task: 'Review class averages', owner: 'Teachers' },
     ],
   },
@@ -79,8 +79,8 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     title: 'Winter break',
     tasks: [
       { task: 'Announce the dates', owner: 'Principal' },
-      { task: 'Close the month’s collection', owner: 'Accounts' },
-      { task: 'Pay staff salaries', owner: 'Accounts' },
+      { task: 'Review the month’s collection', owner: 'Principal' },
+      { task: 'Complete board registration', owner: 'Office' },
     ],
   },
   {
@@ -89,7 +89,7 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     tasks: [
       { task: 'Revise timetables', owner: 'Admin' },
       { task: 'Clear open complaints', owner: 'Office' },
-      { task: 'Remind families with dues', owner: 'Accounts' },
+      { task: 'Follow up overdue fees', owner: 'Office' },
     ],
   },
   {
@@ -98,7 +98,7 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     tasks: [
       { task: 'Announce final exams', owner: 'Principal' },
       { task: 'Check attendance shortfalls', owner: 'Teachers' },
-      { task: 'Prepare papers and rooms', owner: 'Office' },
+      { task: 'Make the seating plan', owner: 'Office' },
     ],
   },
   {
@@ -106,8 +106,8 @@ export const SCHOOL_YEAR: SchoolMonth[] = [
     title: 'Year end',
     tasks: [
       { task: 'Publish final results', owner: 'Principal' },
-      { task: 'Promote classes', owner: 'Admin' },
-      { task: 'Carry balances forward', owner: 'Accounts' },
+      { task: 'Print certificates', owner: 'Office' },
+      { task: 'Take inquiries for April', owner: 'Office' },
     ],
   },
 ];
