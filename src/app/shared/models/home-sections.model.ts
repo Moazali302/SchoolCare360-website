@@ -23,7 +23,6 @@ export type StoryBlock =
   | { kind: 'row'; title: string; detail: string; tag?: StatusTag }
   | { kind: 'amount'; label: string; amount: string; centered?: boolean }
   | { kind: 'subjects'; subjects: { name: string; score: number }[] }
-  | { kind: 'promotion'; from: string; to: string }
   | { kind: 'success' };
 
 export interface StoryCallout {
@@ -58,9 +57,30 @@ export interface FeeMonth {
   overdue: number;
 }
 
-export interface AssistantAnswer {
-  question: string;
-  answer: string;
+/** A job in the school, and what each person does in turn. */
+export interface SchoolFlow {
+  name: string;
+  icon: IconName;
+  steps: { who: string; title: string; description: string }[];
+}
+
+/** A recent feature, shown with its screen in the portal. */
+export interface NewFeature {
+  name: string;
+  icon: IconName;
+  title: string;
+  description: string;
+  points: string[];
+  plan: string;
+  image: { src: string; alt: string };
+  /** Slug of the service page with the details. */
+  service: string;
+}
+
+export interface Benefit {
+  icon: IconName;
+  title: string;
+  description: string;
 }
 
 export interface OfficeFeature {
@@ -92,7 +112,6 @@ export interface PrintedPaper {
   title: string;
   offset: string;
   tilt: string;
-  portrait?: boolean;
   rows: LabelValue[];
 }
 
