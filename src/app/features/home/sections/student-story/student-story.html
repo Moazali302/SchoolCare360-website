@@ -1,9 +1,9 @@
 <section class="band story" id="mobile">
   <app-section-heading
     title="Follow one student through the year"
-    lead="Ayaan joins Class 6 in April. Scroll down to see what his family’s phone shows, and what the school sees at the same moment."
+    lead="Ayaan joins Class 6 in April. Scroll down to see what the portal shows at each step, and who is involved."
   />
-  <span class="badge">Mobile app coming soon. This is a design preview.</span>
+  <span class="badge">Illustrated with sample data. The portal opens in any phone browser.</span>
 
   <div class="track">
     <div
@@ -58,15 +58,6 @@
                           <div class="bar"><i [style.--value]="subject.score + '%'"></i></div>
                         </div>
                       }
-                    </div>
-                  }
-                  @case ('promotion') {
-                    <div class="mock-card" [style.--index]="n">
-                      <div class="promotion">
-                        <span>{{ block.from }}</span>
-                        <span>→</span>
-                        <span>{{ block.to }}</span>
-                      </div>
                     </div>
                   }
                   @case ('success') {

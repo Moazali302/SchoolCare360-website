@@ -1,0 +1,32 @@
+<section class="band bg-surface" id="flow">
+  <app-section-heading
+    title="How it works today"
+    lead="Five everyday jobs and who does what. Choose one to follow it."
+  />
+
+  <div class="jobs" role="group" aria-label="Choose a job">
+    @for (flow of flows; track flow.name; let i = $index) {
+      <button type="button" [attr.aria-pressed]="i === flowIndex()" (click)="pick(i)">
+        <app-icon [name]="flow.icon" [size]="20" [strokeWidth]="2" />
+        {{ flow.name }}
+      </button>
+    }
+  </div>
+
+  <ol class="steps" role="list" [appAutoplay]="2200" (autoplayTick)="showNext()">
+    @for (step of steps(); track step; let i = $index) {
+      <li
+        [class.is-active]="i === stepIndex()"
+        [class.is-done]="i < stepIndex()"
+        [style.--index]="i"
+      >
+        <span class="number" aria-hidden="true">{{ i + 1 }}</span>
+        <div class="step">
+          <small>{{ step.who }}</small>
+          <h3>{{ step.title }}</h3>
+          <p>{{ step.description }}</p>
+        </div>
+      </li>
+    }
+  </ol>
+</section>

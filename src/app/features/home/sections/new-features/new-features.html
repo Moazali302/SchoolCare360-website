@@ -1,0 +1,47 @@
+<section class="band bg-surface" id="new">
+  <span class="badge">New</span>
+  <app-section-heading
+    title="New in SchoolCare360"
+    lead="The latest additions to the portal. Choose one to see its screen."
+  />
+
+  <div class="names" role="group" aria-label="Choose a new feature">
+    @for (feature of features; track feature.name; let i = $index) {
+      <button type="button" [attr.aria-pressed]="i === activeIndex()" (click)="pick(i)">
+        <app-icon [name]="feature.icon" [size]="20" [strokeWidth]="2" />
+        {{ feature.name }}
+      </button>
+    }
+  </div>
+
+  <div [appAutoplay]="5000" [autoplayStopped]="takenOver()" (autoplayTick)="showNext()">
+    <!-- Rebuilt for every feature so the text and the screen come in again -->
+    @for (feature of [active()]; track feature.name) {
+      <article class="spotlight">
+        <div class="text">
+          <span class="plan">{{ feature.plan }}</span>
+          <h3>{{ feature.title }}</h3>
+          <p>{{ feature.description }}</p>
+          <ul class="tick-list" role="list">
+            @for (point of feature.points; track point) {
+              <li>{{ point }}</li>
+            }
+          </ul>
+          <a class="btn btn-primary" [routerLink]="['/services', feature.service]">
+            See the details<span class="sr-only"> of {{ feature.name }}</span>
+          </a>
+        </div>
+        <div class="screen">
+          <img
+            [src]="feature.image.src"
+            [alt]="feature.image.alt"
+            width="1280"
+            height="800"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </article>
+    }
+  </div>
+</section>

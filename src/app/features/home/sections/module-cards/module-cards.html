@@ -1,13 +1,13 @@
 <section class="band" id="modules">
   <app-section-heading
-    title="Every office register, replaced"
+    title="Every register of the office, in one system"
     lead="All modules share one list of students, classes and staff. Nothing is typed twice."
   />
 
   <ul class="cards" role="list" appOnScreen>
     <li class="wide gold">
       <h3>Exams and results</h3>
-      <p>Teachers enter marks. Totals, grades and class averages work themselves out.</p>
+      <p>Teachers enter marks and the office approves them. Totals, grades and positions are calculated.</p>
       <div class="visual" aria-hidden="true">
         <div class="sheet gradebook">
           <div>
@@ -15,7 +15,7 @@
             @for (subject of gradebook.subjects; track subject) {
               <span>{{ subject }}</span>
             }
-            <span class="text-right">Average</span>
+            <span class="text-right">Overall</span>
           </div>
           @for (row of gradebook.rows; track row.name; let r = $index) {
             <div>
@@ -32,7 +32,7 @@
 
     <li class="narrow navy">
       <h3>Schedules</h3>
-      <p>Build a timetable by class and give each teacher their own view.</p>
+      <p>Build the week for each class. Teachers and students see their own timetable.</p>
       <div class="visual timetable" aria-hidden="true">
         @for (day of timetable.days; track day) {
           <span>{{ day }}</span>
@@ -47,7 +47,7 @@
 
     <li>
       <h3>Students and teachers</h3>
-      <p>Profiles, guardians and documents, found in a few letters.</p>
+      <p>Profiles, parent contacts and class details, found in a few letters.</p>
       <div class="visual" aria-hidden="true">
         <div class="sheet people">
           <p class="search">
@@ -66,10 +66,10 @@
 
     <li>
       <h3>Complaints</h3>
-      <p>Each one gets a priority and an owner, and stays open until it is resolved.</p>
+      <p>From parents, students and teachers, with replies in one thread until it is resolved.</p>
       <div class="visual board" aria-hidden="true">
         <span>New</span>
-        <span>Working</span>
+        <span>In progress</span>
         <span>Resolved</span>
         <b>Fee voucher amount</b>
       </div>
@@ -77,7 +77,7 @@
 
     <li>
       <h3>Leaves</h3>
-      <p>Staff and students apply online. Approve it and attendance matches.</p>
+      <p>Teachers ask the admin, students ask their class teacher. The answer arrives as a notification.</p>
       <div class="visual" aria-hidden="true">
         <div class="sheet leaves">
           @for (request of leaveRequests; track request; let i = $index) {
@@ -107,12 +107,12 @@
     </li>
 
     <li class="wide">
-      <h3>WhatsApp and email notices</h3>
-      <p>Fee reminders, absences and results reach families where they already look.</p>
+      <h3>Notifications under the bell</h3>
+      <p>Absences, vouchers, reminders, results and duties reach the right person in their own portal. One click opens the page.</p>
       <div class="visual feed" aria-hidden="true">
         <div>
           @for (notice of notices; track $index) {
-            <div class="notice" [class.is-email]="notice.channel === 'email'">
+            <div class="notice" [class.is-highlight]="notice.highlight">
               {{ notice.text }}
               <small>{{ notice.time }}</small>
             </div>
